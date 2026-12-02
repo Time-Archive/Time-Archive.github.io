@@ -476,7 +476,7 @@
         <p class="spec-intro">같은 품종이라도 개체마다 모양이 달라요. 번호를 확인하고 마음에 드는 개체를 골라 주세요.</p>
         <div class="spec-grid">${p.specimens.map((sp) => {
           const st = specState(p, sp), src = (sp.photos || [])[0], li = photos.findIndex((x) => x.src === src);
-          return `<figure class="spec${st && st.sold ? " is-sold" : ""}">
+          return `<figure class="spec${st && st.sold ? " is-sold" : ""}" id="spec-${esc(sp.no)}">
             <div class="card-img"${li >= 0 ? ` data-lb="${li}"` : ""}>${st && st.sold ? '<span class="sold-badge">SOLD</span>' : ""}${src ? `<img src="${esc(src)}" alt="${esc(p.scientificName)} No.${esc(sp.no)}" loading="lazy">` : '<div class="ph ph-soon"><span>사진 추가 예정</span></div>'}</div>
             <figcaption><b class="spec-no">No.${esc(sp.no)}</b>${sp.size ? `<span class="spec-size">${esc(sp.size)}</span>` : ""}
               ${st ? (st.sold ? '<span class="spec-st sold">판매 완료</span>' : `<span class="spec-st on">판매 중${st.price ? ` · ${Number(st.price).toLocaleString("ko-KR")}원` : ""}</span><a class="more" href="${esc(st.url)}" target="_blank" rel="noopener">이 개체 구매하기 →</a>`) : ""}
@@ -514,6 +514,9 @@
     app.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => openTab(t.dataset.tab)));
     if (hasFlowerTab && location.hash === "#flower") openTab("flower");
     if (mapCodes.length) drawMap($("#map"), mapCodes);
+    // 개체별 바코드(QR): plant.html?id=…&no=29 → 해당 개체로 이동·강조
+    const specNo = param("no"), specEl = specNo && document.getElementById("spec-" + specNo);
+    if (specEl) { specEl.classList.add("is-target"); setTimeout(() => specEl.scrollIntoView({ behavior: "smooth", block: "center" }), 400); }
   }
 
   /* ---------- VIVARIUMS (사이즈별) ---------- */

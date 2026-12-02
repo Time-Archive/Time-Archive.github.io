@@ -150,7 +150,8 @@ details.fold > summary::-webkit-details-marker { display: none; }
 /* 개체 선택 (specimens) */
 .specimens .spec-intro { margin: -8px 0 26px; color: var(--gray-4); font-size: 15px; }
 .spec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
-.spec { margin: 0; }
+.spec { margin: 0; scroll-margin-top: 90px; }
+.spec.is-target { outline: 2px solid var(--green); outline-offset: 8px; border-radius: 4px; }
 .spec .card-img { position: relative; cursor: zoom-in; }
 .spec.is-sold .card-img img { filter: grayscale(.55) brightness(.92); }
 .spec figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 12px; }
