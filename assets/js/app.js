@@ -50,7 +50,15 @@
   const fmtDate = (d) => (d ? String(d).slice(0, 10).replace(/-/g, ".") : "");
   const photosOf = (it) => [...(it.photos || [])].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   // 메인 사진 = 가장 최근 업로드 (noCover: true 인 사진 — 떡잎·실생 기록 등 — 은 대표 사진에서 제외)
-  const cover = (it) => photosOf(it).find((p) => !p.noCover) || photosOf(it)[0] || null;
+  // 대표사진: 개체(specimens)가 있으면 판매 중인 첫 개체의 사진을 우선
+  const cover = (it) => {
+    if ((it.specimens || []).length) {
+      const sp = it.specimens.find((x) => { const st = specState(it, x); return st && !st.sold && (x.photos || []).length; });
+      const ph = sp && (it.photos || []).find((x) => x.src === sp.photos[0]);
+      if (ph) return ph;
+    }
+    return photosOf(it).find((p) => !p.noCover) || photosOf(it)[0] || null;
+  };
   const updated = (it) => (photosOf(it)[0] && photosOf(it)[0].date) || it.addedAt || "";
   const byUpdated = (a, b) => String(updated(b)).localeCompare(String(updated(a)));
   const cmp = (a, b) => String(a || "").localeCompare(String(b || ""), "en", { sensitivity: "base", numeric: true });
@@ -98,7 +106,7 @@
       <div class="card-img">${p.sample ? '<span class="badge">SAMPLE</span>' : ""}${imgOrPh(p, p.scientificName)}</div>
       <div class="card-body">
         <h3 class="sci">${sci(p.scientificName)}</h3>
-        <span class="card-meta">${esc([p.koreanName, fmtDate(updated(p))].filter(Boolean).join(" · "))}</span>
+        <span class="card-meta">${p.buy && isOut(p) ? '<b class="sold-tag">품절</b> · ' : ""}${esc([p.koreanName, fmtDate(updated(p))].filter(Boolean).join(" · "))}</span>
       </div>
     </a>`;
   const plantCard = itemCard(KP);
@@ -116,12 +124,37 @@
 
   // 스마트스토어: 항목에 buy(상품 주소)가 있으면 "구매하기", 없으면 "판매 예정"(스토어 홈으로 연결)
   const STORE = "https://smartstore.naver.com/plantimalxkai";
+  // 재고 스냅샷(data/stock.js, 네이버 커머스 API로 생성): 상품번호별 재고(s)·판매가(p)·상태(st)
+  const STOCK = (window.TA_STOCK && window.TA_STOCK.items) || {};
+  const stockOf = (it) => {
+    const m = it && it.buy && String(it.buy).match(/products\/(\d+)/);
+    return m ? STOCK[m[1]] || null : null;
+  };
+  const isOut = (it) => { const s = stockOf(it); return !!s && (s.s <= 0 || (s.st && s.st !== "SALE")); };
+  const priceOf = (it) => { const s = stockOf(it); return (s && s.p) || it.price; };
+  // 개체(specimens): 번호별 판매 상태 — 옵션 재고(o) 또는 개체 전용 상품(buy)의 재고로 판단
+  const chOf = (url) => { const m = url && String(url).match(/products\/(\d+)/); return m ? m[1] : ""; };
+  const specState = (it, sp) => {
+    if (sp.sold) return { sold: true };
+    const ch = chOf(sp.buy || it.buy), st = STOCK[ch];
+    if (!st) return null;
+    if (sp.option && !sp.buy) {
+      const o = st.o && st.o[sp.option];
+      if (!o) return null;
+      return { sold: o[0] <= 0, price: (st.p || it.price || 0) + (o[1] || 0), url: it.buy };
+    }
+    return { sold: st.s <= 0 || (st.st && st.st !== "SALE"), price: st.p, url: sp.buy || it.buy };
+  };
+  const won = (n) => `<span class="price">${Number(n).toLocaleString("ko-KR")}<small>원</small></span>`;
   // sold(판매일)가 있으면 "판매 완료" — 누를 수 없는 버튼 + 스토어 둘러보기 링크
+  // 스토어 재고가 0이면 "품절" — 스토어 둘러보기(주 버튼) + 상품 페이지 링크
   const buyBtn = (it) =>
     it.sold
       ? `<div class="buy sold"><span class="btn is-sold" aria-disabled="true">판매 완료</span><a class="more" href="${STORE}" target="_blank" rel="noopener">스토어 둘러보기 →</a></div>`
+      : it.buy && isOut(it)
+      ? `<div class="buy out"><span class="out-row">${priceOf(it) ? won(priceOf(it)) : ""}<b class="out-tag">품절</b></span><a class="btn fill" href="${STORE}" target="_blank" rel="noopener">스토어 둘러보기 →</a><a class="more" href="${esc(it.buy)}" target="_blank" rel="noopener">상품 페이지 보기</a><p class="out-note">지금은 품절이에요. 스토어에서 판매 중인 다른 식물을 둘러보세요.</p></div>`
       : `<div class="buy">${it.buy
-      ? `${it.price ? `<span class="price">${Number(it.price).toLocaleString("ko-KR")}<small>원</small></span>` : ""}<a class="btn fill" href="${esc(it.buy)}" target="_blank" rel="noopener">구매하기 →</a>`
+      ? `${priceOf(it) ? won(priceOf(it)) : ""}<a class="btn fill" href="${esc(it.buy)}" target="_blank" rel="noopener">구매하기 →</a>`
       : `<a class="btn soon" href="${STORE}" target="_blank" rel="noopener">판매 예정 →</a>`}</div>`;
 
   const empty = (msg) => `<div class="empty">${esc(msg)}</div>`;
@@ -384,7 +417,7 @@
     document.title = `${p.scientificName} — Time Archive`;
     const c = catOf(p.category, K);
     const photos = photosOf(p);
-    const cv = photos[0];
+    const cv = cover(p);
     const inViv = isPlant ? VIVS.filter((v) => (v.plants || []).includes(p.id)) : VIVS.filter((v) => (v.animals || []).includes(p.id));
     // 꽃 사진 탭 (난초 또는 꽃 사진이 있는 식물) — 꽃 사진은 메인 사진·업데이트순에 영향을 주지 않음
     const hasFlowerTab = isPlant && (p.category === "orchid" || (p.flowers || []).length > 0);
@@ -405,7 +438,7 @@
       <div class="wrap">
         <div class="crumbs"><a href="${K.list}">${K.title}</a><i>/</i><a href="${K.list}#${c.key}">${c.en}</a>${p.group ? `<i>/</i><a href="${K.list}?tag=${encodeURIComponent(p.group)}">${esc(p.group)}</a>` : ""}</div>
         <div class="detail">
-          <figure class="detail-photo" style="margin:0" ${cv ? 'data-lb="0"' : ""}>
+          <figure class="detail-photo" style="margin:0" ${cv ? `data-lb="${Math.max(0, photos.indexOf(cv))}"` : ""}>
             ${imgOrPh(p, p.scientificName)}${cv && cv.date ? `<figcaption>${fmtDate(cv.date)}</figcaption>` : ""}
           </figure>
           <div>
@@ -425,7 +458,7 @@
               ${dl("최근 기록", fmtDate(updated(p)))}
             </dl>
             ${buyBtn(p)}
-            <div class="tags">${tagsOf(p, K).map((t) => chip(t, "", K)).join("")}</div>
+            <div class="tags">${(() => { const all = tagsOf(p, K), many = (p.origin || []).length > 12; return all.filter((t) => !(many && t.t === "origin")).map((t) => chip(t, "", K)).join("") + (many ? `<span class="chip more-regions">자생지 ${p.origin.length}개 지역 · 지도 참고</span>` : ""); })()}</div>
             ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
             ${p.sample ? `<div class="note">샘플 데이터입니다. 실제 등록 시 POWO 기준으로 다시 확인합니다.</div>` : ""}
             <div class="sources">
@@ -437,6 +470,19 @@
           </div>
         </div>
       </div>
+      ${(p.specimens || []).length ? `
+      <section class="section specimens"><div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Specimens</span><h2>개체 선택<small>${p.specimens.length}개체</small></h2></div></div>
+        <p class="spec-intro">같은 품종이라도 개체마다 모양이 달라요. 번호를 확인하고 마음에 드는 개체를 골라 주세요.</p>
+        <div class="spec-grid">${p.specimens.map((sp) => {
+          const st = specState(p, sp), src = (sp.photos || [])[0], li = photos.findIndex((x) => x.src === src);
+          return `<figure class="spec${st && st.sold ? " is-sold" : ""}">
+            <div class="card-img"${li >= 0 ? ` data-lb="${li}"` : ""}>${st && st.sold ? '<span class="sold-badge">SOLD</span>' : ""}${src ? `<img src="${esc(src)}" alt="${esc(p.scientificName)} No.${esc(sp.no)}" loading="lazy">` : '<div class="ph ph-soon"><span>사진 추가 예정</span></div>'}</div>
+            <figcaption><b class="spec-no">No.${esc(sp.no)}</b>${sp.size ? `<span class="spec-size">${esc(sp.size)}</span>` : ""}
+              ${st ? (st.sold ? '<span class="spec-st sold">판매 완료</span>' : `<span class="spec-st on">판매 중${st.price ? ` · ${Number(st.price).toLocaleString("ko-KR")}원` : ""}</span><a class="more" href="${esc(st.url)}" target="_blank" rel="noopener">이 개체 구매하기 →</a>`) : ""}
+            </figcaption></figure>`;
+        }).join("")}</div>
+      </div></section>` : ""}
       ${mapCodes.length ? `
       <section class="section"><div class="wrap">
         <div class="section-head"><div><span class="eyebrow">${nativeMap ? "Native Range" : "Locality"}</span><h2>${nativeMap ? "서식지 분포" : "산지"}</h2></div></div>

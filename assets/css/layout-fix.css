@@ -138,3 +138,27 @@ details.fold > summary::-webkit-details-marker { display: none; }
 .ph.ph-soon { font-family: var(--sans); font-style: normal; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--gray-3); opacity: 1; }
 .ph.ph-soon span { padding: 7px 16px; border: 1px solid var(--gray-2); border-radius: 999px; background: var(--white); }
 .detail-photo .ph.ph-soon { aspect-ratio: 1 / 1; font-size: 16px; }
+
+/* 품절 (스토어 재고 0 — data/stock.js) */
+.buy.out { display: flex; align-items: center; gap: 14px 20px; flex-wrap: wrap; }
+.buy.out .out-row { display: flex; align-items: center; gap: 12px; }
+.buy.out .price { color: var(--gray-3); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.buy .out-tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #fff; background: #000; padding: 5px 10px 4px; line-height: 1; }
+.buy.out .out-note { width: 100%; margin: 0; font-size: 14px; color: var(--gray-4); }
+@media (max-width: 760px) { .buy.out .out-row { width: 100%; } .buy.out .more { width: 100%; text-align: center; } }
+
+/* 개체 선택 (specimens) */
+.specimens .spec-intro { margin: -8px 0 26px; color: var(--gray-4); font-size: 15px; }
+.spec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
+.spec { margin: 0; }
+.spec .card-img { position: relative; cursor: zoom-in; }
+.spec.is-sold .card-img img { filter: grayscale(.55) brightness(.92); }
+.spec figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 12px; }
+.spec .spec-no { font-size: 18px; font-weight: 700; letter-spacing: .02em; }
+.spec .spec-size { font-size: 13px; color: var(--gray-4); }
+.spec .spec-st { width: 100%; font-size: 14px; font-weight: 600; }
+.spec .spec-st.on { color: var(--green); }
+.spec .spec-st.sold { color: var(--gray-3); }
+.spec .more { font-size: 14px; }
+@media (max-width: 760px) { .spec-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+.tags .more-regions { color: var(--gray-4); border-style: dashed; cursor: default; }
