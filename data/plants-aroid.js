@@ -124,7 +124,7 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     habitat: "열대우림, 괴경으로 자라는 지생 식물",
     elevation: "",
     collector: "",
-    tags: [],
+    tags: ["티타늄"],
     aliases: ["시체꽃", "titan arum", "corpse flower"],
     notes: "세계에서 가장 큰 가지 없는 꽃차례를 피우는 종으로, 수마트라 고유종입니다.",
     sources: [{"title": "POWO — Amorphophallus titanum", "url": "https://powo.science.kew.org/results?q=Amorphophallus+titanum", "note": "학명 · 분포"}],
