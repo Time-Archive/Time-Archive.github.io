@@ -206,6 +206,8 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     notes: "아누비아스 나나(Anubias nana)는 현재 바르테리의 이명으로 처리됩니다.",
     sources: [{"title": "POWO — Anubias barteri", "url": "https://powo.science.kew.org/results?q=Anubias+barteri", "note": "학명 · 분포"}, {"title": "Wikipedia — Anubias barteri", "url": "https://en.wikipedia.org/wiki/Anubias_barteri", "note": "분포"}, {"title": "WCVP 2026-06 (POWO 원본 데이터)", "url": "https://sftp.kew.org/pub/data-repositories/WCVP/", "note": "정명 · 명명자 · 자생지 (2026-12-02 대조)"}],
     addedAt: "2026-11-22",
+    buy: "https://smartstore.naver.com/plantimalxkai/products/13916655791",
+    price: 9900,
     photos: [{"src": "images/plants/anubias-barteri/2026-11-22-01.jpg", "date": "2026-11-22", "caption": ""}, {"src": "images/plants/anubias-barteri/2026-11-22-02.jpg", "date": "2026-11-22", "caption": ""}, {"src": "images/plants/anubias-barteri/2026-11-22-03.jpg", "date": "2026-11-22", "caption": ""}],
     flowers: [],
   },
