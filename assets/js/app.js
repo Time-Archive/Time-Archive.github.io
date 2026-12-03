@@ -88,6 +88,7 @@
     (p.origin || []).forEach((o) => t.push({ t: "origin", label: o }));
     if (p.locality) t.push({ t: "locality", label: p.locality });
     if (p.collector) t.push({ t: "collector", label: p.collector });
+    if (p.vendor) t.push({ t: "vendor", label: p.vendor }); // 입수처 (예: KZT PLANTS)
     (p.tags || []).forEach((x) => t.push({ t: "tag", label: x }));
     return t;
   };
@@ -289,7 +290,7 @@
           ${row("Genus", ["genus"], false)}
           ${row("Native", ["origin"], false)}
           ${row("Locality", ["locality"], false)}
-          ${row("채집자 · 기타", ["collector", "tag"], false)}
+          ${row("채집자 · 입수처 · 기타", ["collector", "vendor", "tag"], false)}
         </div>
         <div id="active"></div>
         <div id="cats"></div>
@@ -455,6 +456,7 @@
               ${dl("서식지 환경", esc(p.habitat))}
               ${dl("해발고도", esc(p.elevation))}
               ${dl("채집자 · 번호", esc(p.collector))}
+              ${dl("입수처", esc(p.vendor))}
               ${dl("최근 기록", fmtDate(updated(p)))}
             </dl>
             ${buyBtn(p)}
