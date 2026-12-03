@@ -1,81 +1,326 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="ko" data-type="product" data-radius="sharp" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Time Archive — 식물과 비바리움의 시간을 기록합니다</title>
-<meta name="description" content="식물과 비바리움, 생물의 시간을 기록하고, 보관합니다. Time Archive">
-<meta name="theme-color" content="#537f21">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time Archive: 열대 희귀 식물과 비바리움</title>
+<meta name="description" content="난초, 고사리, 비바리움용 소형 식물 196종을 날짜별 사진과 함께 올립니다. 구매는 네이버 스마트스토어에서 합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Time Archive: 열대 희귀 식물과 비바리움">
+<meta property="og:description" content="식물 196종과 직접 만든 비바리움 11점. 구매는 네이버 스마트스토어에서 합니다.">
+<meta property="og:image" content="https://time-archive.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png?v=10">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://time-archive.github.io/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=72">
-<link rel="stylesheet" href="assets/css/layout-fix.css?v=72">
-<link rel="stylesheet" href="assets/css/motion.css?v=72">
-<script>document.documentElement.classList.add("motion");setTimeout(function(){if(!window.__taMotion)document.documentElement.classList.remove("motion")},2500);</script>
+<link rel="stylesheet" href="assets/kit/system.css?v=73">
+<link rel="stylesheet" href="assets/kit/ui/cards.css?v=73">
+<link rel="stylesheet" href="assets/kit/motion/motion.css?v=73">
+<link rel="stylesheet" href="assets/kit/layout/layout.css?v=73">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f3f4ef; --p-ink: #0a0a0a; --p-muted: #5f615c;
+  --p-accent: #537f21; --p-accent-ink: #ffffff; --p-action: #537f21; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #ffffff; --p-inv-muted: #a3a59f;
+  --p-inv-accent: #8fc04a; --p-inv-accent-ink: #0a0a0a; --p-inv-action: #537f21; --p-inv-action-ink: #ffffff;
+  --font-display: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-text: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 1;
+}
+</style>
+<link rel="stylesheet" href="assets/css/home.css?v=73">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/kit/moments/moments.js">
+<link rel="modulepreload" href="assets/kit/moments/lib.js">
+<link rel="modulepreload" href="assets/kit/moments/photo-chapters/moment.js">
 </head>
-<body data-page="home">
-<div id="header"></div>
+<body>
+<!-- type: product (rare plants and vivariums, sold on Naver Smartstore; kind other)
+     deal: hero photo (dealt), nav nav-mega, close close-type, footer footer-dark, rhythm brand-band, buttons pill, mark: the client's own logo
+     palette: the client's own colours (green #537f21, white, black) through start.mjs brand
+     type: Pretendard for Korean text and headings, Cormorant Garamond italic for scientific names (the brand's own pair on every other page)
+     moments: photo-chapters in #record (one plant, three dates: the archive's whole idea) -->
 
-<main id="app">
-  <section class="hero"><div class="wrap">
-    <div>
-      <span class="eyebrow">Plants &amp; Vivarium Archive</span>
-      <h1>시간을 기록하고,<br><em>보관합니다.</em></h1>
-      <p>Time Archive는 식물과 비바리움, 그리고 그 안의 생물이 지나온 시간을 사진으로 남기는 아카이브입니다. 한 장의 사진이 아니라, 쌓여가는 변화의 기록을 보관합니다.</p>
-      <div class="btns">
-        <a class="btn fill" href="plants.html">식물 아카이브 →</a>
-        <a class="btn" href="vivariums.html">비바리움 아카이브 →</a>
-        <a class="btn" href="animals.html">생물 아카이브 →</a>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">본문으로 건너뛰기</a>
+    <a class="nav__logo" href="#top"><img src="images/home/logo-nav.png?v=73" alt="Time Archive" width="46" height="40"></a>
+    <nav class="nav__links" aria-label="주 메뉴">
+      <div class="nav__item">
+        <a class="nav__link" href="plants.html">식물 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">작은 식물</p>
+              <a href="plants.html#orchid">Orchids<span>난초, 착생란과 미니 난</span></a>
+              <a href="plants.html#fern">Ferns<span>열대 고사리와 국내 자생종</span></a>
+              <a href="plants.html#jungle">Jungle Plants<span>비바리움에 심는 소형 식물</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">큰 식물</p>
+              <a href="plants.html#aroid">Aroids<span>대형 천남성과</span></a>
+              <a href="plants.html#bromeliad">Bromeliads<span>네오레겔리아와 디키아</span></a>
+              <a href="plants.html#caudex">Caudex<span>아가베와 괴근식물</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#new">
+              <div class="panel"><img class="frame__img" src="images/home/dryadella-zebrina-2026-03-30-01.jpg" width="720" height="720" alt="꽃을 피운 드라이아델라 제브리나" loading="lazy"></div>
+              <span class="t-card">신규 입고</span>
+              <span class="t-small muted">최근 등록 6종</span>
+            </a>
+          </div>
+        </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="vivariums.html">비바리움</a></div>
+      <div class="nav__item"><a class="nav__link" href="animals.html">생물</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">구매 안내</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://smartstore.naver.com/plantimalxkai" target="_blank" rel="noopener">스마트스토어</a>
+      <a class="btn btn--primary" href="plants.html">식물 둘러보기</a>
     </div>
-    <img class="hero-logo" src="assets/img/logo.png?v=10" alt="Time Archive 로고 — 모래시계">
-  </div></section>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <section class="concept" aria-label="브랜드 소개">
-    <div><b>X</b><strong>모래시계, 그리고 KAI</strong><span>흐르는 시간을 담는 모래시계이자,<br>그리스 문자 카이(Χ)의 형상입니다.</span></div>
-    <div><b>T</b><strong>Time — 시간</strong><span>위쪽의 녹색 획.<br>식물이 자라며 지나가는 시간을 뜻합니다.</span></div>
-    <div><b>A</b><strong>Archive — 보관</strong><span>아래쪽의 검정 획.<br>그 시간을 기록으로 쌓아 보관합니다.</span></div>
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="images/home/hero-vivarium.jpg?v=73" width="1600" height="1000" alt="30×30×45cm 비바리움 안쪽, 돌벽을 덮은 이끼와 늘어진 유목 뿌리" style="--ly-pos: 50% 50%; --ly-pos-phone: 45% 50%" fetchpriority="high" data-source="client" data-subject="Time Archive 비바리움 303045-001">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">희귀식물과 비바리움의 시간을 기록합니다.</h1>
+        <p class="hero__lead">전세계 희귀 식물의 시간을 수집하고, 보관하고, 기록합니다.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="plants.html">식물 둘러보기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="vivariums.html">비바리움 보기</a>
+        </div>
+      </div>
+    </div></div>
   </section>
 
-  <section class="section"><div class="wrap">
-    <div class="section-head">
-      <div><span class="eyebrow">Plant Archive</span><h2>식물 아카이브<small id="home-plants-count"></small></h2></div>
-      <a class="more" href="plants.html">전체 보기</a>
+  <section class="section" id="range" aria-labelledby="range-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="range-h">식물 아카이브</h2>
+        </div>
+        <a class="link" href="plants.html">전체 목록 보기</a>
+      </div>
+      <div class="grid range">
+        <a class="tile range__tile span-2" href="plants.html#orchid">
+          <div class="tile__media"><img src="images/home/dryadella-zebrina-2026-03-30-01.jpg" width="720" height="720" alt="줄무늬 꽃을 피운 드라이아델라 제브리나" loading="lazy"></div>
+          <div class="tile__head"><h3>Orchids</h3></div><p class="tile__facts">난초 <span data-cat="orchid">36</span>종</p>
+        </a>
+        <a class="tile range__tile span-2" href="plants.html#fern">
+          <div class="tile__media"><img src="images/home/blechnum-niponicum-2026-11-27-01.jpg" width="720" height="720" alt="새순이 붉게 물든 블레크눔 니포니쿰" loading="lazy"></div>
+          <div class="tile__head"><h3>Ferns</h3></div><p class="tile__facts">고사리 <span data-cat="fern">30</span>종</p>
+        </a>
+        <a class="tile range__tile span-2" href="plants.html#jungle">
+          <div class="tile__media"><img src="images/home/labisia-sp-purple-2026-11-18-01.jpg" width="720" height="720" alt="잎맥이 도드라진 엠블레만타 우르눌라타 '퍼플'" loading="lazy"></div>
+          <div class="tile__head"><h3>Jungle Plants</h3></div><p class="tile__facts">정글플랜츠 <span data-cat="jungle">96</span>종</p>
+        </a>
+        <a class="tile range__tile span-2" href="plants.html#aroid">
+          <div class="tile__media"><img src="images/home/aglaonema-vittatum-new-2026-11-21-02.jpg" width="720" height="720" alt="은빛 무늬 잎의 아글라오네마 비타툼" loading="lazy"></div>
+          <div class="tile__head"><h3>Aroids</h3></div><p class="tile__facts">천남성과 <span data-cat="aroid">8</span>종</p>
+        </a>
+        <a class="tile range__tile span-2" href="plants.html#bromeliad">
+          <div class="tile__media"><img src="images/home/neoregelia-sp-2026-11-27-01.jpg" width="720" height="720" alt="잎끝이 붉은 네오레겔리아 로제트" loading="lazy"></div>
+          <div class="tile__head"><h3>Bromeliads</h3></div><p class="tile__facts">브로멜리아드 <span data-cat="bromeliad">10</span>종</p>
+        </a>
+        <a class="tile range__tile span-2" href="plants.html#caudex">
+          <div class="tile__media"><img src="images/home/agave-titanota-iran-shark-2026-11-24-01.jpg" width="720" height="720" alt="위에서 본 아가베 티타노타 '이란 샤크'" loading="lazy"></div>
+          <div class="tile__head"><h3>Caudex</h3></div><p class="tile__facts">아가베·괴근 <span data-cat="caudex">16</span>종</p>
+        </a>
+      </div>
     </div>
-    <div class="grid" id="home-plants"></div>
-  </div></section>
+  </section>
 
-  <section class="section"><div class="wrap">
-    <div class="section-head">
-      <div><span class="eyebrow">Vivarium Archive</span><h2>비바리움 아카이브<small id="home-vivs-count"></small></h2></div>
-      <a class="more" href="vivariums.html">전체 보기</a>
+  <!-- photo-chapters: one plant, three dates. Dracula lotax (id drl), its three photographs, none used elsewhere -->
+  <section class="section" id="record" data-moment="photo-chapters" aria-labelledby="record-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head">
+        <h2 id="record-h">드라큘라 로탁스, 3월부터 11월까지</h2>
+        <p>같은 개체를 날짜마다 다시 찍습니다. <a class="link" href="plant.html?id=drl">상세 기록 보기</a></p>
+      </div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="images/plants/dracula-lotax/2026-03-17-01.jpg" alt="투명 컵 화분에 심긴 드라큘라 로탁스 모종" width="1400" height="1400"></figure>
+          <h3>3월 17일</h3>
+          <p>이끼를 채운 컵 화분에 심긴 상태로 들어왔습니다.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="images/plants/dracula-lotax/2026-03-23-01.jpg" alt="이름표를 꽂은 컵 화분을 손에 든 모습" width="1400" height="1400"></figure>
+          <h3>3월 23일</h3>
+          <p>같은 컵입니다. 학명 이름표를 꽂아 두었습니다.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="images/plants/dracula-lotax/2026-11-22-01.jpg" alt="비바리움 유목 위에서 잎을 길게 뻗은 드라큘라 로탁스" width="1400" height="1400" style="object-position: 50% 40%"></figure>
+          <h3>11월 22일</h3>
+          <p>비바리움 유목에 붙인 지금 모습입니다. 잎이 길고 넓어졌습니다.</p>
+        </li>
+      </ol>
     </div>
-    <div class="grid wide" id="home-vivs"></div>
-  </div></section>
+  </section>
 
-  <section class="section"><div class="wrap">
-    <div class="section-head">
-      <div><span class="eyebrow">Animal Archive</span><h2>생물 아카이브<small id="home-animals-count"></small></h2></div>
-      <a class="more" href="animals.html">전체 보기</a>
+  <!-- 기록 업데이트: 예전 사진이 있는 식물 중 최근에 사진을 더한 것 (home.js가 채움), 옆으로 넘기는 카드 -->
+  <section class="section" id="updates" aria-labelledby="updates-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="updates-h">기록 업데이트</h2></div>
+        <div class="swipe-ctrl" data-swipe-for="updates-track">
+          <button class="btn btn--secondary swipe-btn" type="button" data-dir="-1" aria-label="이전 카드"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="btn btn--secondary swipe-btn" type="button" data-dir="1" aria-label="다음 카드"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <ul class="cn" id="updates-track" aria-label="최근 기록이 더해진 식물"></ul>
     </div>
-    <div class="grid" id="home-animals"></div>
-  </div></section>
+  </section>
+
+  <section class="section" id="new" aria-labelledby="new-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 new__list">
+        <div class="section-head">
+          <h2 id="new-h">신규 입고</h2>
+        </div>
+        <ul class="rows" id="new-rows">
+          <li><a class="rows__name" href="plants.html"><span class="sci">Homalomena sp.</span><small>호말로메나</small></a><span class="rows__value">보기</span></li>
+        </ul>
+      </div>
+      <div class="gal span-6 start-7">
+        <ul class="gal__track" id="new-pics" aria-label="신규 입고 식물 사진"></ul>
+        <div class="swipe-ctrl" data-swipe-for="new-pics">
+          <button class="btn btn--secondary swipe-btn" type="button" data-dir="-1" aria-label="이전 사진"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="gal__count" id="new-count" aria-live="polite">1 / 6</span>
+          <button class="btn btn--secondary swipe-btn" type="button" data-dir="1" aria-label="다음 사진"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-brand" id="vivarium" aria-labelledby="viv-h">
+    <div class="wrap grid grid--top">
+      <div class="split-col span-5">
+        <div class="section-head">
+          <h2 id="viv-h">자연을 담아낸 비바리움 <span data-n="vivs">11</span>점</h2>
+          <p>천연 시멘트로 바위와 지형을 빚고, 유목을 배치한 뒤 이끼와 식물을 식재했습니다. 같은 자리에서 비바리움의 시간을 기록합니다.</p>
+        </div>
+        <ul class="rows viv__sizes">
+          <li><span class="rows__name">20 × 20 × 30 cm</span><span class="rows__value">5점</span></li>
+          <li><span class="rows__name">20 × 20 × 45 cm</span><span class="rows__value">3점</span></li>
+          <li><span class="rows__name">30 × 30 × 45 cm</span><span class="rows__value">3점</span></li>
+        </ul>
+        <div class="split-col__end"><a class="link" href="vivariums.html">비바리움 전체 보기</a></div>
+      </div>
+      <a class="viv__tall span-4 start-6" href="vivarium.html?id=202045-002" aria-label="비바리움 202045-002">
+        <span class="frame frame--photo"><img class="frame__img" src="images/home/202045-002-2026-11-17-side-1.jpg" width="720" height="720" alt="옆에서 본 20×20×45cm 비바리움, 유목을 따라 심은 식물" loading="lazy"></span>
+      </a>
+      <a class="viv__small span-3 start-10" href="vivarium.html?id=202030-005" aria-label="비바리움 202030-005">
+        <span class="frame frame--photo"><img class="frame__img" src="images/home/202030-005-2026-11-22-02-inside.jpg" width="720" height="720" alt="비바리움 안쪽, 뿌리를 내린 코르크 유목" loading="lazy"></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="animals" aria-labelledby="animals-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="animals-h">생물 아카이브</h2>
+          <p>비바리움에 사는 생물들 <span data-n="animals">4</span>종</p>
+        </div>
+        <a class="link" href="animals.html">생물 전체 보기</a>
+      </div>
+      <div class="grid">
+        <a class="tile frog span-3" href="animal.html?id=dlb">
+          <div class="tile__media"><img src="images/home/dendrobates-leucomelas-bolivar-2026-11-22-01.jpg" width="720" height="720" alt="잎 위의 노랑 검정 무늬 다트프록" loading="lazy"></div>
+          <div class="tile__head"><h3 class="sci"><i>Dendrobates leucomelas</i> 'Bolivar'</h3></div>
+        </a>
+        <a class="tile frog span-3" href="animal.html?id=dtfg">
+          <div class="tile__media"><img src="images/home/dendrobates-tinctorius-french-guiana-2026-11-22-01.jpg" width="720" height="720" alt="파란 다리에 노란 등 무늬의 다트프록" loading="lazy"></div>
+          <div class="tile__head"><h3 class="sci"><i>Dendrobates tinctorius</i> 'French Guiana'</h3></div>
+        </a>
+        <a class="tile frog span-3" href="animal.html?id=eaa">
+          <div class="tile__media"><img src="images/home/epipedobates-anthonyi-ankas-2026-11-27-01.jpg" width="720" height="720" alt="낙엽 사이의 붉은 다트프록" loading="lazy"></div>
+          <div class="tile__head"><h3 class="sci"><i>Epipedobates anthonyi</i> 'Ankas'</h3></div>
+        </a>
+        <a class="tile frog span-3" href="animal.html?id=ptm">
+          <div class="tile__media"><img src="images/home/phyllobates-terribilis-mint-2026-11-22-01.jpg" width="720" height="720" alt="민트빛 다트프록" loading="lazy"></div>
+          <div class="tile__head"><h3 class="sci"><i>Phyllobates terribilis</i> 'Mint'</h3></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="faq-h">구매 전에 자주 묻는 것</h2>
+          <p>주문과 결제는 네이버 스마트스토어 플랜티멀X카이에서 가능합니다.</p>
+          <a class="link" href="https://smartstore.naver.com/plantimalxkai" target="_blank" rel="noopener">스마트스토어 열기</a>
+        </div>
+        <div class="faq">
+          <div class="faq__item"><h3>언제 발송되나요?</h3><p>주문 후 다음날 발송됩니다. 공휴일과 그 전날은 쉬고, 너무 덥거나 추운 날은 늦어질 수 있어요.</p></div>
+          <div class="faq__item"><h3>사진 속 개체를 받나요?</h3><p>번호 선택 옵션이 있는 경우 선택하신 식물을 보내드려요. 따로 옵션이 없을 경우 랜덤 발송으로, 가장 크고 좋은 촉을 골라 보내드려요.</p></div>
+          <div class="faq__item"><h3>교환이나 환불은 어떻게 하나요?</h3><p>배송 완료 후 24시간 안에 사진이나 동영상을 첨부해 신청해 주세요. 단순 변심, 단순한 잎 또는 줄기 손상으로는 교환이나 환불이 불가합니다. 자세한 내용은 상품 상세페이지를 참고해주세요.</p></div>
+          <div class="faq__item"><h3>문의 또는 상담은 어떻게 진행되나요?</h3><p>상담은 네이버 톡톡하기로 진행됩니다. 월~금 18:00-22:00에 답변 가능하며, 이외 시간에는 답변이 늦거나 어려울 수 있는 점 양해부탁드립니다.</p></div>
+        </div>
+      </div>
+      <div class="frame frame--photo frame--fill faq__photo span-6 start-7"><img class="frame__img" src="images/home/maxillaria-vernicosa-black-2026-03-30-01.jpg" width="720" height="720" alt="이름표를 꽂은 컵 화분째 손에 든 막실라리아" loading="lazy"></div>
+    </div>
+  </section>
 </main>
 
-<div id="footer"></div>
-<script src="data/plants.js?v=72"></script>
-<script src="data/plants-fern.js?v=72"></script>
-<script src="data/plants-jungle.js?v=72"></script>
-<script src="data/plants-aroid.js?v=72"></script>
-<script src="data/plants-bromeliad.js?v=72"></script>
-<script src="data/plants-caudex.js?v=72"></script>
-<script src="data/vivariums.js?v=72"></script>
-<script src="data/animals.js?v=72"></script>
-<script src="data/stock.js?v=72"></script>
-<script src="assets/js/app.js?v=72"></script>
-<script src="assets/js/motion.js?v=72"></script>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">식물 <span data-n="plants">196</span>종 전체 목록</h2>
+        <p>판매 중인 식물은 상세 페이지에서 스마트스토어 상품으로 바로 넘어갑니다.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="plants.html">식물 둘러보기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo footer__word" href="#top"><span>Time</span>&nbsp;Archive</a>
+          <p class="footer__lede">시간을 기록하고, 보관합니다.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>아카이브</h3><ul><li><a href="plants.html">식물</a></li><li><a href="vivariums.html">비바리움</a></li><li><a href="animals.html">생물</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>작은 식물</h3><ul><li><a href="plants.html#orchid">Orchids</a></li><li><a href="plants.html#fern">Ferns</a></li><li><a href="plants.html#jungle">Jungle Plants</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>큰 식물</h3><ul><li><a href="plants.html#aroid">Aroids</a></li><li><a href="plants.html#bromeliad">Bromeliads</a></li><li><a href="plants.html#caudex">Caudex</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>구매</h3><ul><li><a href="https://smartstore.naver.com/plantimalxkai" target="_blank" rel="noopener">스마트스토어</a></li><li><a href="#faq">구매 안내</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Time Archive · 플랜티멀X카이</span>
+        <span>모든 사진은 KAI가 직접 찍었습니다.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="data/plants.js?v=73"></script>
+<script src="data/plants-fern.js?v=73"></script>
+<script src="data/plants-jungle.js?v=73"></script>
+<script src="data/plants-aroid.js?v=73"></script>
+<script src="data/plants-bromeliad.js?v=73"></script>
+<script src="data/plants-caudex.js?v=73"></script>
+<script src="data/vivariums.js?v=73"></script>
+<script src="data/animals.js?v=73"></script>
+<script src="data/stock.js?v=73"></script>
+<script src="assets/js/home.js?v=73"></script>
+<script type="module" src="assets/kit/system.js?v=73"></script>
+<script type="module" src="assets/kit/motion/motion.js?v=73"></script>
+<script type="module" src="assets/kit/layout/layout.js?v=73"></script>
 </body>
 </html>
