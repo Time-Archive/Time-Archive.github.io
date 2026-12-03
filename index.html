@@ -49,7 +49,7 @@
      deal: hero photo (dealt), nav nav-mega, close close-type, footer footer-dark, rhythm brand-band, buttons pill, mark: the client's own logo
      palette: the client's own colours (green #537f21, white, black) through start.mjs brand
      type: Pretendard for Korean text and headings, Cormorant Garamond italic for scientific names (the brand's own pair on every other page)
-     moments: photo-chapters in #record (one plant, three dates: the archive's whole idea) -->
+     moments: photo-chapters in #record (recently updated plants with earlier records, one chapter each) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -146,44 +146,14 @@
     </div>
   </section>
 
-  <!-- photo-chapters: one plant, three dates. Dracula lotax (id drl), its three photographs, none used elsewhere -->
-  <section class="section" id="record" data-moment="photo-chapters" aria-labelledby="record-h">
+  <!-- photo-chapters: 최근 업데이트된 식물 (예전 기록이 있고 최근에 사진을 더한 종, 최신순 최대 5종). home.js가 채움.
+       위 제목은 지금 보이는 식물의 학명·국명으로 바뀌고, 사진 안에는 번호와 날짜만 -->
+  <section class="section rec" id="record" data-moment="photo-chapters" aria-labelledby="record-h">
     <div class="wrap mo-ph">
       <div class="mo-ph__head">
-        <h2 id="record-h">드라큘라 로탁스, 3월부터 11월까지</h2>
-        <p>같은 개체를 날짜마다 다시 찍습니다. <a class="link" href="plant.html?id=drl">상세 기록 보기</a></p>
+        <h2 id="record-h" class="rec__name"><a href="plants.html"><span class="sci">Time Archive</span><small>최근 기록</small></a></h2>
       </div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="images/plants/dracula-lotax/2026-03-17-01.jpg" alt="투명 컵 화분에 심긴 드라큘라 로탁스 모종" width="1400" height="1400"></figure>
-          <h3>3월 17일</h3>
-          <p>이끼를 채운 컵 화분에 심긴 상태로 들어왔습니다.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="images/plants/dracula-lotax/2026-03-23-01.jpg" alt="이름표를 꽂은 컵 화분을 손에 든 모습" width="1400" height="1400"></figure>
-          <h3>3월 23일</h3>
-          <p>같은 컵입니다. 학명 이름표를 꽂아 두었습니다.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="images/plants/dracula-lotax/2026-11-22-01.jpg" alt="비바리움 유목 위에서 잎을 길게 뻗은 드라큘라 로탁스" width="1400" height="1400" style="object-position: 50% 40%"></figure>
-          <h3>11월 22일</h3>
-          <p>비바리움 유목에 붙인 지금 모습입니다. 잎이 길고 넓어졌습니다.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 기록 업데이트: 예전 사진이 있는 식물 중 최근에 사진을 더한 것 (home.js가 채움), 옆으로 넘기는 카드 -->
-  <section class="section" id="updates" aria-labelledby="updates-h">
-    <div class="wrap">
-      <div class="section-head section-head--row">
-        <div><h2 id="updates-h">기록 업데이트</h2></div>
-        <div class="swipe-ctrl" data-swipe-for="updates-track">
-          <button class="btn btn--secondary swipe-btn" type="button" data-dir="-1" aria-label="이전 카드"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="btn btn--secondary swipe-btn" type="button" data-dir="1" aria-label="다음 카드"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-      </div>
-      <ul class="cn" id="updates-track" aria-label="최근 기록이 더해진 식물"></ul>
+      <ol class="mo-ph__list" id="record-list"></ol>
     </div>
   </section>
 

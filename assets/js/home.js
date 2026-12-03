@@ -35,7 +35,7 @@
   const fmt = (d) => String(d || "").slice(0, 10).replace(/-/g, ".");
   const used = new Set([...document.querySelectorAll("main img")].map((i) => (i.getAttribute("src") || "").split("?")[0]));
   // 홈의 고정 칸(분류·기록·구매 안내)에 쓴 식물은 넘겨 보기에서 뺌 (같은 사진 두 번 방지)
-  const FIXED = new Set(["dz", "bn", "eup", "avn", "n", "atis", "drl", "mnb"]);
+  const FIXED = new Set(["dz", "bn", "eup", "avn", "n", "atis", "mnb"]);
   const usedBy = (p) => FIXED.has(p.id) || (p.photos || []).some((x) => used.has(x.src));
 
   // 신규 입고: 기존 기록 없이 한 날짜의 사진만 있는 식물 중 최신 6종 → 목록 + 넘겨 보는 사진
@@ -56,21 +56,28 @@
     }
   }
 
-  // 기록 업데이트: 예전 기록이 있고(사진 날짜 2개 이상) 최근에 사진을 더한 식물 → 카드
-  const track = document.getElementById("updates-track");
-  if (track) {
+  // 식물 기록 (스크롤로 넘기는 사진): 예전 기록이 있고(사진 날짜 2개 이상) 최근에 사진을 더한 식물, 최신순 5종
+  //  - 사진: 그 식물의 최신 사진 / 사진 안: 번호(moment가 표시)와 최근 날짜 / 위 제목: 지금 보이는 식물의 학명·국명
+  const recList = document.getElementById("record-list"), recName = document.getElementById("record-h");
+  if (recList && recName) {
     const list = P.filter((p) => dates(p).length >= 2 && !usedBy(p))
       .sort((a, b) => String(dates(b).at(-1)).localeCompare(String(dates(a).at(-1))))
-      .slice(0, 8);
-    track.innerHTML = list.map((p) => {
-      const ph = photos(p), last = cover(p), first = ph[ph.length - 1], ds = dates(p);
-      return `<li class="cn__card"><a href="plant.html?id=${encodeURIComponent(p.id)}">
-        <div class="cn__img"><img src="${esc(last.src)}" width="1400" height="1400" alt="${esc((p.koreanName || p.scientificName) + " " + fmt(last.date) + " 사진")}" decoding="async"></div>
-        <div class="cn__body">
-          <p class="cn__name"><span class="sci">${sci(p.scientificName)}</span><small>${esc(p.koreanName || "")}</small></p>
-          <div class="cn__then"><img src="${esc(first.src)}" width="1400" height="1400" alt="${esc(fmt(first.date) + " 첫 사진")}" loading="lazy"><span>처음 ${esc(fmt(ds[0]))}<br>최근 ${esc(fmt(ds.at(-1)))} · 기록 ${ds.length}회</span></div>
-        </div></a></li>`;
+      .slice(0, 5);
+    const nameHTML = (p) => `<a href="plant.html?id=${encodeURIComponent(p.id)}"><span class="sci">${sci(p.scientificName)}</span><small>${esc(p.koreanName || "")}</small></a>`;
+    recList.innerHTML = list.map((p) => {
+      const c = cover(p);
+      return `<li class="mo-ph__ch" data-id="${esc(p.id)}">
+        <figure class="mo-ph__pic"><img src="${esc(c.src)}" alt="${esc((p.koreanName || p.scientificName) + " " + fmt(c.date) + " 사진")}" width="1400" height="1400" decoding="async"></figure>
+        <h3 class="rec__date">${esc(fmt(dates(p).at(-1)))}</h3>
+        <p class="rec__plant">${nameHTML(p)}</p>
+      </li>`;
     }).join("");
+    list.forEach((p) => used.add(cover(p).src));
+    if (list[0]) recName.innerHTML = nameHTML(list[0]);
+    // 넘어가는 사진에 맞춰 위 제목(학명·국명)을 바꿈
+    const chs = [...recList.children];
+    const sync = () => { const i = chs.findIndex((c) => c.classList.contains("is-on")); if (i >= 0) recName.innerHTML = nameHTML(list[i]); };
+    new MutationObserver(sync).observe(recList, { subtree: true, attributes: true, attributeFilter: ["class"] });
   }
 
   // 넘겨 보기: 버튼(이전·다음), 손가락으로 밀기는 브라우저 가로 스크롤 그대로
