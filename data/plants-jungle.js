@@ -1252,6 +1252,7 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     habitat: "",
     elevation: "",
     collector: "",
+    vendor: "KZT PLANTS",
     tags: ["아칸사세아"],
     notes: "속을 알 수 없는 쥐꼬리망초과 식물입니다.",
     sources: [{"title": "POWO — Acanthaceae (속)", "url": "https://powo.science.kew.org/results?q=Acanthaceae", "note": "속 정보"}],

@@ -58,7 +58,7 @@
 
   // 식물 기록: 사진 날짜가 2개 이상인 식물 중 가장 최근에 사진을 더한 1종
   //  - 날짜마다 한 장(그날 첫 사진), 오래된 날짜부터. 6개 날짜가 넘으면 첫 날짜 + 최근 5개
-  //  - 3.5초마다 다음 사진으로 (마우스를 올리거나 멈춤 버튼을 누르면 멈춤, '동작 줄이기' 설정이면 멈춘 채 시작)
+  //  - 2.5초마다 다음 사진으로 (마우스를 올리거나 멈춤 버튼을 누르면 멈춤, '동작 줄이기' 설정이면 멈춘 채 시작)
   const stage = document.getElementById("rec-stage"), recName = document.getElementById("record-h");
   if (stage && recName) {
     const plant = P.filter((p) => dates(p).length >= 2 && !usedBy(p))
@@ -83,7 +83,7 @@
         i = (k + slides.length) % slides.length;
         slides[i].classList.add("is-on"); slides[i].setAttribute("aria-hidden", "false"); slides[i].tabIndex = 0;
       };
-      const run = () => { clearInterval(timer); timer = null; if (!paused && !hover && slides.length > 1 && !document.hidden) timer = setInterval(() => show(i + 1), 3500); };
+      const run = () => { clearInterval(timer); timer = null; if (!paused && !hover && slides.length > 1 && !document.hidden) timer = setInterval(() => show(i + 1), 2500); };
       const setBtn = () => { btn.setAttribute("aria-pressed", String(paused)); btn.setAttribute("aria-label", paused ? "자동 넘김 다시 시작" : "자동 넘김 멈추기"); btn.classList.toggle("is-paused", paused); };
       btn.addEventListener("click", () => { paused = !paused; setBtn(); run(); });
       stage.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; run(); } });
@@ -129,12 +129,12 @@
     pics.addEventListener("scroll", mark, { passive: true });
     mark();
 
-    // 자동 넘김: 3.5초마다 다음 사진 (마지막 다음은 처음). 마우스·손가락·포커스가 닿으면 멈추고, 멈춤 버튼으로 끄고 켬
+    // 자동 넘김: 2.5초마다 다음 사진 (마지막 다음은 처음). 마우스·손가락·포커스가 닿으면 멈추고, 멈춤 버튼으로 끄고 켬
     const pbtn = document.getElementById("new-pause");
     let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, hold = false, seen = false, t = null;
     const cur = () => Math.round(pics.scrollLeft / Math.max(1, pics.clientWidth));
     const tick = () => { if (items.length > 1) go((cur() + 1) % items.length); };
-    const loop = () => { clearInterval(t); t = null; if (auto && !hold && seen && !document.hidden) t = setInterval(tick, 3500); };
+    const loop = () => { clearInterval(t); t = null; if (auto && !hold && seen && !document.hidden) t = setInterval(tick, 2500); };
     const setP = () => { if (!pbtn) return; pbtn.setAttribute("aria-pressed", String(!auto)); pbtn.setAttribute("aria-label", auto ? "자동 넘김 멈추기" : "자동 넘김 다시 시작"); pbtn.classList.toggle("is-paused", !auto); };
     if (pbtn) pbtn.addEventListener("click", () => { auto = !auto; setP(); loop(); });
     const gal = pics.closest(".new__wrap") || pics.parentElement;
