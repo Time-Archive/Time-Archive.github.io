@@ -56,28 +56,44 @@
     }
   }
 
-  // 식물 기록 (스크롤로 넘기는 사진): 예전 기록이 있고(사진 날짜 2개 이상) 최근에 사진을 더한 식물, 최신순 5종
-  //  - 사진: 그 식물의 최신 사진 / 사진 안: 번호(moment가 표시)와 최근 날짜 / 위 제목: 지금 보이는 식물의 학명·국명
-  const recList = document.getElementById("record-list"), recName = document.getElementById("record-h");
-  if (recList && recName) {
-    const list = P.filter((p) => dates(p).length >= 2 && !usedBy(p))
-      .sort((a, b) => String(dates(b).at(-1)).localeCompare(String(dates(a).at(-1))))
-      .slice(0, 5);
-    const nameHTML = (p) => `<a href="plant.html?id=${encodeURIComponent(p.id)}"><span class="sci">${sci(p.scientificName)}</span><small>${esc(p.koreanName || "")}</small></a>`;
-    recList.innerHTML = list.map((p) => {
-      const c = cover(p);
-      return `<li class="mo-ph__ch" data-id="${esc(p.id)}">
-        <figure class="mo-ph__pic"><img src="${esc(c.src)}" alt="${esc((p.koreanName || p.scientificName) + " " + fmt(c.date) + " 사진")}" width="1400" height="1400" decoding="async"></figure>
-        <h3 class="rec__date">${esc(fmt(dates(p).at(-1)))}</h3>
-        <p class="rec__plant">${nameHTML(p)}</p>
-      </li>`;
-    }).join("");
-    list.forEach((p) => used.add(cover(p).src));
-    if (list[0]) recName.innerHTML = nameHTML(list[0]);
-    // 넘어가는 사진에 맞춰 위 제목(학명·국명)을 바꿈
-    const chs = [...recList.children];
-    const sync = () => { const i = chs.findIndex((c) => c.classList.contains("is-on")); if (i >= 0) recName.innerHTML = nameHTML(list[i]); };
-    new MutationObserver(sync).observe(recList, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  // 식물 기록: 사진 날짜가 2개 이상인 식물 중 가장 최근에 사진을 더한 1종
+  //  - 날짜마다 한 장(그날 첫 사진), 오래된 날짜부터. 6개 날짜가 넘으면 첫 날짜 + 최근 5개
+  //  - 3.5초마다 다음 사진으로 (마우스를 올리거나 멈춤 버튼을 누르면 멈춤, '동작 줄이기' 설정이면 멈춘 채 시작)
+  const stage = document.getElementById("rec-stage"), recName = document.getElementById("record-h");
+  if (stage && recName) {
+    const plant = P.filter((p) => dates(p).length >= 2 && !usedBy(p))
+      .sort((a, b) => String(dates(b).at(-1)).localeCompare(String(dates(a).at(-1))))[0];
+    if (plant) {
+      let ds = dates(plant);
+      if (ds.length > 6) ds = [ds[0], ...ds.slice(-5)];
+      const shots = ds.map((d) => (plant.photos || []).find((x) => x.date === d && !x.noCover) || plant.photos.find((x) => x.date === d));
+      const href = `plant.html?id=${encodeURIComponent(plant.id)}`;
+      recName.innerHTML = `<a href="${href}"><span class="sci">${sci(plant.scientificName)}</span><small>${esc(plant.koreanName || "")}</small></a>`;
+      const pad = (v) => String(v).padStart(2, "0");
+      stage.insertAdjacentHTML("afterbegin", shots.map((ph, i) => `
+        <a class="rec__slide${i ? "" : " is-on"}" href="${href}" tabindex="${i ? -1 : 0}" aria-hidden="${i ? "true" : "false"}">
+          <img src="${esc(ph.src)}" width="1400" height="1400" alt="${esc((plant.koreanName || plant.scientificName) + " " + fmt(ph.date) + " 사진")}" decoding="async">
+          <span class="rec__meta"><span class="rec__count">${pad(i + 1)} / ${pad(shots.length)}</span><span class="rec__date">${esc(fmt(ph.date))}</span></span>
+        </a>`).join(""));
+      shots.forEach((ph) => used.add(ph.src));
+      const slides = [...stage.querySelectorAll(".rec__slide")], btn = stage.querySelector(".rec__pause");
+      let i = 0, timer = null, paused = matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false;
+      const show = (k) => {
+        slides[i].classList.remove("is-on"); slides[i].setAttribute("aria-hidden", "true"); slides[i].tabIndex = -1;
+        i = (k + slides.length) % slides.length;
+        slides[i].classList.add("is-on"); slides[i].setAttribute("aria-hidden", "false"); slides[i].tabIndex = 0;
+      };
+      const run = () => { clearInterval(timer); timer = null; if (!paused && !hover && slides.length > 1 && !document.hidden) timer = setInterval(() => show(i + 1), 3500); };
+      const setBtn = () => { btn.setAttribute("aria-pressed", String(paused)); btn.setAttribute("aria-label", paused ? "자동 넘김 다시 시작" : "자동 넘김 멈추기"); btn.classList.toggle("is-paused", paused); };
+      btn.addEventListener("click", () => { paused = !paused; setBtn(); run(); });
+      stage.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; run(); } });
+      stage.addEventListener("pointerleave", () => { hover = false; run(); });
+      stage.addEventListener("focusin", () => { hover = true; run(); });
+      stage.addEventListener("focusout", () => { hover = false; run(); });
+      document.addEventListener("visibilitychange", run);
+      if (slides.length < 2) btn.hidden = true;
+      setBtn(); run();
+    }
   }
 
   // 넘겨 보기: 버튼(이전·다음), 손가락으로 밀기는 브라우저 가로 스크롤 그대로
@@ -112,5 +128,42 @@
     };
     pics.addEventListener("scroll", mark, { passive: true });
     mark();
+
+    // 자동 넘김: 3.5초마다 다음 사진 (마지막 다음은 처음). 마우스·손가락·포커스가 닿으면 멈추고, 멈춤 버튼으로 끄고 켬
+    const pbtn = document.getElementById("new-pause");
+    let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, hold = false, seen = false, t = null;
+    const cur = () => Math.round(pics.scrollLeft / Math.max(1, pics.clientWidth));
+    const tick = () => { if (items.length > 1) go((cur() + 1) % items.length); };
+    const loop = () => { clearInterval(t); t = null; if (auto && !hold && seen && !document.hidden) t = setInterval(tick, 3500); };
+    const setP = () => { if (!pbtn) return; pbtn.setAttribute("aria-pressed", String(!auto)); pbtn.setAttribute("aria-label", auto ? "자동 넘김 멈추기" : "자동 넘김 다시 시작"); pbtn.classList.toggle("is-paused", !auto); };
+    if (pbtn) pbtn.addEventListener("click", () => { auto = !auto; setP(); loop(); });
+    const gal = pics.closest(".new__wrap") || pics.parentElement;
+    gal.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hold = true; loop(); } });
+    gal.addEventListener("pointerleave", () => { hold = false; loop(); });
+    pics.addEventListener("touchstart", () => { hold = true; loop(); clearTimeout(pics._r); }, { passive: true });
+    pics.addEventListener("touchend", () => { clearTimeout(pics._r); pics._r = setTimeout(() => { hold = false; loop(); }, 4000); }, { passive: true });
+    gal.addEventListener("focusin", () => { hold = true; loop(); });
+    gal.addEventListener("focusout", () => { hold = false; loop(); });
+    document.addEventListener("visibilitychange", loop);
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; loop(); }, { threshold: 0.4 }).observe(pics);
+    else { seen = true; }
+    setP(); loop();
+  }
+
+  // 스크롤 등장: 섹션의 제목·내용이 화면에 들어올 때 한 번, 살짝 떠오르며 나타남 (첫 화면은 kit의 등장 효과)
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const els = [...document.querySelectorAll("main > section:not(.hero) > .wrap > *, main > section:not(.hero) > .wrap.grid > * , footer.closing > .wrap > *")]
+      .filter((el, k, a) => a.indexOf(el) === k);
+    document.documentElement.classList.add("rv");
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("rv-in"); io.unobserve(e.target);
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach((el, k) => {
+      const sib = [...el.parentElement.children].indexOf(el);
+      el.style.setProperty("--rv-d", `${Math.min(sib, 3) * 90}ms`);
+      io.observe(el);
+    });
+    setTimeout(() => els.forEach((el) => el.classList.add("rv-in")), 6000); // 안전장치: 혹시 관찰이 멈춰도 6초 뒤엔 모두 보임
   }
 })();

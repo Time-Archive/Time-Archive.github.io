@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/kit/system.css?v=74">
-<link rel="stylesheet" href="assets/kit/ui/cards.css?v=74">
-<link rel="stylesheet" href="assets/kit/motion/motion.css?v=74">
-<link rel="stylesheet" href="assets/kit/layout/layout.css?v=74">
+<link rel="stylesheet" href="assets/kit/system.css?v=75">
+<link rel="stylesheet" href="assets/kit/ui/cards.css?v=75">
+<link rel="stylesheet" href="assets/kit/motion/motion.css?v=75">
+<link rel="stylesheet" href="assets/kit/layout/layout.css?v=75">
 <style>
 :root {
   --p-bg: #ffffff; --p-surface: #f3f4ef; --p-ink: #0a0a0a; --p-muted: #5f615c;
@@ -37,24 +37,21 @@
   --ly-scale: 1;
 }
 </style>
-<link rel="stylesheet" href="assets/css/home.css?v=74">
+<link rel="stylesheet" href="assets/css/home.css?v=75">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/kit/moments/moments.js">
-<link rel="modulepreload" href="assets/kit/moments/lib.js">
-<link rel="modulepreload" href="assets/kit/moments/photo-chapters/moment.js">
 </head>
 <body>
 <!-- type: product (rare plants and vivariums, sold on Naver Smartstore; kind other)
      deal: hero photo (dealt), nav nav-mega, close close-type, footer footer-dark, rhythm brand-band, buttons pill, mark: the client's own logo
      palette: the client's own colours (green #537f21, white, black) through start.mjs brand
      type: Pretendard for Korean text and headings, Cormorant Garamond italic for scientific names (the brand's own pair on every other page)
-     moments: photo-chapters in #record (recently updated plants with earlier records, one chapter each) -->
+     #record: KAI asked for an auto-rotating slideshow of one plant's dated photos (in place of the dealt photo-chapters moment) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">본문으로 건너뛰기</a>
-    <a class="nav__logo" href="#top"><img src="images/home/logo-nav.png?v=74" alt="Time Archive" width="46" height="40"></a>
+    <a class="nav__logo" href="#top"><img src="images/home/logo-nav.png?v=75" alt="Time Archive" width="46" height="40"></a>
     <nav class="nav__links" aria-label="주 메뉴">
       <div class="nav__item">
         <a class="nav__link" href="plants.html">식물 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -96,7 +93,7 @@
 
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-    <img class="hero__bg" src="images/home/hero-vivarium.jpg?v=74" width="1600" height="1000" alt="30×30×45cm 비바리움 안쪽, 돌벽을 덮은 이끼와 늘어진 유목 뿌리" style="--ly-pos: 50% 50%; --ly-pos-phone: 45% 50%" fetchpriority="high" data-source="client" data-subject="Time Archive 비바리움 303045-001">
+    <img class="hero__bg" src="images/home/hero-vivarium.jpg?v=75" width="1600" height="1000" alt="30×30×45cm 비바리움 안쪽, 돌벽을 덮은 이끼와 늘어진 유목 뿌리" style="--ly-pos: 50% 50%; --ly-pos-phone: 45% 50%" fetchpriority="high" data-source="client" data-subject="Time Archive 비바리움 303045-001">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">희귀식물과 비바리움의 시간을 기록합니다.</h1>
@@ -146,14 +143,15 @@
     </div>
   </section>
 
-  <!-- photo-chapters: 최근 업데이트된 식물 (예전 기록이 있고 최근에 사진을 더한 종, 최신순 최대 5종). home.js가 채움.
-       위 제목은 지금 보이는 식물의 학명·국명으로 바뀌고, 사진 안에는 번호와 날짜만 -->
-  <section class="section rec" id="record" data-moment="photo-chapters" aria-labelledby="record-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head">
-        <h2 id="record-h" class="rec__name"><a href="plants.html"><span class="sci">Time Archive</span><small>최근 기록</small></a></h2>
+  <!-- 식물 기록: 기록이 여러 날짜인 식물 중 가장 최근에 업데이트된 1종. 날짜별 사진이 자동으로 넘어감 (home.js) -->
+  <section class="section rec" id="record" aria-labelledby="record-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <h2 id="record-h" class="rec__name"><a href="plants.html"><span class="sci">Time Archive</span><small>식물 기록</small></a></h2>
       </div>
-      <ol class="mo-ph__list" id="record-list"></ol>
+      <div class="rec__stage" id="rec-stage" aria-roledescription="슬라이드" aria-label="날짜별 사진">
+        <button class="rec__pause" type="button" aria-pressed="false" aria-label="자동 넘김 멈추기"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M4 2.5v7M8 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="i-play" d="M4 2.5 9.5 6 4 9.5z" fill="currentColor"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -167,11 +165,12 @@
           <li><a class="rows__name" href="plants.html"><span class="sci">Homalomena sp.</span><small>호말로메나</small></a><span class="rows__value">보기</span></li>
         </ul>
       </div>
-      <div class="gal span-6 start-7">
+      <div class="gal new__wrap span-6 start-7">
         <ul class="gal__track" id="new-pics" aria-label="신규 입고 식물 사진"></ul>
         <div class="swipe-ctrl" data-swipe-for="new-pics">
+          <button class="btn btn--secondary swipe-btn gal__pause" id="new-pause" type="button" aria-pressed="false" aria-label="자동 넘김 멈추기"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M4 2.5v7M8 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="i-play" d="M4 2.5 9.5 6 4 9.5z" fill="currentColor"/></svg></button>
           <button class="btn btn--secondary swipe-btn" type="button" data-dir="-1" aria-label="이전 사진"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="gal__count" id="new-count" aria-live="polite">1 / 6</span>
+          <span class="gal__count" id="new-count" aria-live="off">1 / 6</span>
           <button class="btn btn--secondary swipe-btn" type="button" data-dir="1" aria-label="다음 사진"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
@@ -279,18 +278,18 @@
   </div>
 </footer>
 
-<script src="data/plants.js?v=74"></script>
-<script src="data/plants-fern.js?v=74"></script>
-<script src="data/plants-jungle.js?v=74"></script>
-<script src="data/plants-aroid.js?v=74"></script>
-<script src="data/plants-bromeliad.js?v=74"></script>
-<script src="data/plants-caudex.js?v=74"></script>
-<script src="data/vivariums.js?v=74"></script>
-<script src="data/animals.js?v=74"></script>
-<script src="data/stock.js?v=74"></script>
-<script src="assets/js/home.js?v=74"></script>
-<script type="module" src="assets/kit/system.js?v=74"></script>
-<script type="module" src="assets/kit/motion/motion.js?v=74"></script>
-<script type="module" src="assets/kit/layout/layout.js?v=74"></script>
+<script src="data/plants.js?v=75"></script>
+<script src="data/plants-fern.js?v=75"></script>
+<script src="data/plants-jungle.js?v=75"></script>
+<script src="data/plants-aroid.js?v=75"></script>
+<script src="data/plants-bromeliad.js?v=75"></script>
+<script src="data/plants-caudex.js?v=75"></script>
+<script src="data/vivariums.js?v=75"></script>
+<script src="data/animals.js?v=75"></script>
+<script src="data/stock.js?v=75"></script>
+<script src="assets/js/home.js?v=75"></script>
+<script type="module" src="assets/kit/system.js?v=75"></script>
+<script type="module" src="assets/kit/motion/motion.js?v=75"></script>
+<script type="module" src="assets/kit/layout/layout.js?v=75"></script>
 </body>
 </html>
