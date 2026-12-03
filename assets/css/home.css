@@ -1,0 +1,124 @@
+/* Time Archive — 홈 전용 스타일 (assets/kit 의 system.css 위에 얹음)
+   학명은 다른 페이지와 같은 Cormorant Garamond, 나머지는 Pretendard */
+.sci, .card > h3.sci { font-family: "Cormorant Garamond", "Times New Roman", serif; font-weight: 500; letter-spacing: 0; }
+.sci i { font-style: italic; }
+
+/* 한글은 단어 중간에서 줄을 바꾸지 않음 */
+body { word-break: keep-all; overflow-wrap: break-word; }
+.hero--photo h1 { max-width: 13em; }
+@media (min-width: 1024px) { .hero--photo h1 { font-size: 64px; } }
+@media (max-width: 639px) { .hero--photo h1 { font-size: 36px; } }
+
+/* 로고: 고객 로고 이미지 */
+.nav__bar .nav__logo img { height: 40px; width: auto; }
+@media (max-width: 639px) { .nav__bar .nav__logo img { height: 34px; } }
+
+/* 갈래 6칸: 세로 사진 */
+.range__tile { --tile-ratio: 10 / 18; gap: var(--s-3); }
+.range__tile .tile__head h3 { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.2; letter-spacing: 0; }
+
+@media (min-width: 640px) and (max-width: 1023px) { .range .range__tile { grid-column: auto / span 4; } .range__tile { --tile-ratio: 1 / 1; } }
+@media (max-width: 639px) { .range .range__tile { grid-column: auto / span 6; } .range__tile .tile__head h3 { margin-top: 0; } }
+
+/* 넘겨 보기 공통: 가로로 밀어 넘기는 줄 + 이전·다음 버튼 */
+.swipe-ctrl { display: flex; align-items: center; gap: var(--s-2); }
+.swipe-btn { width: 44px; padding: 0; justify-content: center; }
+.swipe-btn svg { width: 14px; height: 14px; }
+.swipe-btn:disabled { opacity: .35; cursor: default; }
+:is(.cn, .gal__track) { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+:is(.cn, .gal__track)::-webkit-scrollbar { display: none; }
+:is(.cn, .gal__track) > li { scroll-snap-align: start; min-width: 0; }
+
+/* 식물 기록: 제목 = 학명·국명, 사진 안에는 번호와 날짜만 (흰 상자 없이) */
+.rec__name a { display: grid; gap: 4px; color: inherit; }
+.rec__name .sci { font-size: var(--t-h2, 48px); line-height: 1.05; }
+#record .rec__name small { font-size: 18px; color: var(--muted); letter-spacing: 0; }
+#record .mo-ph__head { max-width: none; }
+#record .rec__name .sci { white-space: nowrap; }
+@media (max-width: 639px) { #record .rec__name .sci { white-space: normal; } }
+.rec .rec__date { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+#record[data-moment="photo-chapters"].is-live .mo-ph__panel { background: none; box-shadow: none; border: 0; padding: 0; width: auto; color: #fff; }
+#record[data-moment="photo-chapters"].is-live .mo-ph__panel :is(.mo-ph__count, h3) { color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 18px rgb(0 0 0 / .45); }
+#record[data-moment="photo-chapters"].is-live .mo-ph__panel .mo-ph__count { font-size: var(--t-small); letter-spacing: .04em; opacity: .9; }
+#record[data-moment="photo-chapters"].is-live .mo-ph__panel h3.rec__date { font-size: 32px; font-weight: 500; letter-spacing: -0.01em; }
+#record[data-moment="photo-chapters"].is-live .rec__plant { display: none; }
+@media (max-width: 639px) { .rec__name .sci { font-size: 30px; } #record[data-moment="photo-chapters"].is-live .mo-ph__panel h3.rec__date { font-size: 24px; } }
+
+/* 신규 입고: 목록 + 넘겨 보는 정사각 사진 */
+.gal { display: grid; gap: var(--s-4); }
+.gal__track { grid-auto-columns: 100%; border-radius: var(--r-lg); background: var(--surface); }
+.gal__slide a, .gal__slide img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.gal .swipe-ctrl { justify-content: flex-end; }
+.gal__count { min-width: 48px; text-align: center; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.new__list .rows > li.is-on .rows__name .sci { color: var(--p-accent); }
+.new__list .rows__name { display: block; font-weight: 400; }
+.new__list .rows__name .sci { display: block; }
+.new__list .rows__name .sci { font-size: 20px; line-height: 1.2; }
+.new__list .rows__name small { display: inline-block; margin-top: 2px; font-size: var(--t-small); color: var(--muted); }
+.new__list .rows > li { align-items: center; }
+.new__list .rows__value { font-variant-numeric: tabular-nums; }
+
+/* 비바리움: 큰 사진 + 작은 사진 (둘 다 4:5) */
+.viv__tall, .viv__small { display: block; }
+.viv__tall .frame { --ratio: 125%; display: flex; }
+.viv__small .frame { --ratio: 170%; display: flex; }
+.viv__sizes .rows__value { font-variant-numeric: tabular-nums; }
+@media (max-width: 1023px) {
+  #vivarium .viv__tall { grid-column: 1 / span 7; }
+  #vivarium .viv__small { grid-column: 8 / span 5; }
+}
+@media (max-width: 639px) {
+  #vivarium .viv__tall { grid-column: 1 / span 6; }
+  #vivarium .viv__small { grid-column: 7 / span 6; }
+}
+
+/* 브랜드 녹색 띠: 본문 대비 7:1을 위해 한 단계 짙은 녹색 */
+#vivarium.ground-brand { --bg: #3d5e17; --surface: #4d7022; --p-accent: #3d5e17; background: var(--bg); }
+
+
+/* 구매 안내 사진 */
+.faq .faq__item h3 { font-size: 20px; }
+@media (max-width: 1023px) { .faq__photo { --ratio: 100%; } }
+
+/* 다트프록 4칸: 폰·태블릿 2칸씩 */
+@media (max-width: 1023px) { .grid > .frog { grid-column: auto / span 6; } }
+.frog { --tile-ratio: 4 / 5; gap: var(--s-3); }
+.frog .tile__head h3.sci { font-family: "Cormorant Garamond", serif; font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: 0; }
+
+
+/* 푸터 이름 */
+.footer__word { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 40px; font-weight: 500; letter-spacing: 0; }
+.footer__word span { color: var(--p-inv-accent); }
+
+/* 폰·태블릿 히어로: 사진 아래 흰 바탕에 글자 (어두운 사진용 흰 글자 설정을 되돌림) */
+@media (max-width: 1023px) {
+  .hero--photo[data-box="none"][data-tone="dark"] { --ink: var(--p-ink); --muted: var(--p-muted); --line: color-mix(in oklab, var(--p-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 30%, transparent); color: var(--p-ink); }
+}
+
+/* 화면 높이 맞춤: 태블릿·폰에서 섹션이 1화면 또는 2화면에 딱 맞도록 */
+@media (max-width: 1023px) {
+  #new { --h: 2; --hm: 2; }
+  .viv__tall .frame, .viv__small .frame { --ratio: 110%; }
+  .frog { --tile-ratio: 1 / 1; }
+}
+@media (max-width: 639px) {
+  .range__tile { --tile-ratio: 3 / 2; }
+  .range__tile .tile__facts { display: none; }
+  #new { --hm: 1; }
+  #new-rows > li:nth-child(n+4) { display: none; }
+  #faq { --hm: 2; }
+}
+@media (max-width: 639px) { .gal__slide a, .gal__slide img { aspect-ratio: 4 / 3; } }
+
+/* 1024–1279: 갈래 3칸 2줄, 신규 입고 사진 4:3, 구매 안내 글 폭 넓게 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .range .range__tile { grid-column: auto / span 4; }
+  .range__tile { --tile-ratio: 16 / 10; }
+  .gal__slide a, .gal__slide img { aspect-ratio: 4 / 3; }
+  #faq .wrap > .span-6:first-child { grid-column: 1 / span 8; }
+  #faq .faq__photo { grid-column: 9 / span 4; }
+}
+/* 태블릿: 구매 안내는 글만 (사진은 1024 이상과 폰에서) */
+@media (min-width: 640px) and (max-width: 1023px) { #faq .faq__photo { display: none; } }
+.section-head--row > .swipe-ctrl { display: flex; align-self: end; }
