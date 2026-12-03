@@ -30,20 +30,26 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 :is(.cn, .gal__track)::-webkit-scrollbar { display: none; }
 :is(.cn, .gal__track) > li { scroll-snap-align: start; min-width: 0; }
 
-/* 식물 기록: 제목 = 학명·국명, 사진 안에는 번호와 날짜만 (흰 상자 없이) */
+/* 식물 기록: 제목 = 학명·국명, 날짜별 사진이 자동으로 넘어감, 사진 안에는 번호와 날짜만 */
 .rec__name a { display: grid; gap: 4px; color: inherit; }
 .rec__name .sci { font-size: var(--t-h2, 48px); line-height: 1.05; }
-#record .rec__name small { font-size: 18px; color: var(--muted); letter-spacing: 0; }
-#record .mo-ph__head { max-width: none; }
-#record .rec__name .sci { white-space: nowrap; }
-@media (max-width: 639px) { #record .rec__name .sci { white-space: normal; } }
-.rec .rec__date { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
-#record[data-moment="photo-chapters"].is-live .mo-ph__panel { background: none; box-shadow: none; border: 0; padding: 0; width: auto; color: #fff; }
-#record[data-moment="photo-chapters"].is-live .mo-ph__panel :is(.mo-ph__count, h3) { color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 18px rgb(0 0 0 / .45); }
-#record[data-moment="photo-chapters"].is-live .mo-ph__panel .mo-ph__count { font-size: var(--t-small); letter-spacing: .04em; opacity: .9; }
-#record[data-moment="photo-chapters"].is-live .mo-ph__panel h3.rec__date { font-size: 32px; font-weight: 500; letter-spacing: -0.01em; }
-#record[data-moment="photo-chapters"].is-live .rec__plant { display: none; }
-@media (max-width: 639px) { .rec__name .sci { font-size: 30px; } #record[data-moment="photo-chapters"].is-live .mo-ph__panel h3.rec__date { font-size: 24px; } }
+#record .rec__name small { font-size: 18px; color: var(--muted); letter-spacing: 0; font-family: var(--font-text); }
+.rec__stage { position: relative; aspect-ratio: 16 / 6.6; border-radius: var(--r-lg); overflow: clip; background: var(--surface); margin-top: var(--s-6); }
+.rec__slide { position: absolute; inset: 0; display: block; opacity: 0; visibility: hidden; transition: opacity 900ms var(--ease), visibility 0s 900ms; }
+.rec__slide.is-on { opacity: 1; visibility: visible; transition: opacity 900ms var(--ease); }
+.rec__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 4500ms linear; }
+.rec__slide.is-on img { transform: scale(1); }
+.rec__meta { position: absolute; left: var(--s-6); bottom: var(--s-6); display: grid; gap: 6px; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 18px rgb(0 0 0 / .45); }
+.rec__count { font-size: var(--t-small); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.rec__date { font-size: 32px; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1; }
+.rec__pause { position: absolute; right: var(--s-5); bottom: var(--s-5); z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: rgb(255 255 255 / .9); color: #0a0a0a; cursor: pointer; }
+.rec__pause svg { width: 14px; height: 14px; }
+.rec__pause .i-play, .rec__pause.is-paused .i-pause { display: none; }
+.rec__pause.is-paused .i-play { display: inline; }
+@media (prefers-reduced-motion: reduce) { .rec__slide, .rec__slide img { transition: none; transform: none; } }
+@media (max-width: 1023px) { .rec__stage { aspect-ratio: 4 / 3; } }
+@media (max-width: 639px) { .rec__name .sci { font-size: 30px; } .rec__stage { aspect-ratio: 4 / 5; } .rec__meta { left: var(--s-4); bottom: var(--s-4); } .rec__date { font-size: 24px; } .rec__pause { right: var(--s-3); bottom: var(--s-3); } }
 
 /* 신규 입고: 목록 + 넘겨 보는 정사각 사진 */
 .gal { display: grid; gap: var(--s-4); }
