@@ -7,6 +7,7 @@
   <url><loc>https://time-archive.github.io/animals.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://time-archive.github.io/notice.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://time-archive.github.io/contact.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://time-archive.github.io/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://time-archive.github.io/plant.html?id=ab</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://time-archive.github.io/plant.html?id=ac</loc><lastmod>2026-03-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://time-archive.github.io/plant.html?id=af</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>

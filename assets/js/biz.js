@@ -35,7 +35,7 @@
     return `<div class="biz">
         <p><span>상호 ${esc(BIZ.name)}</span><span>대표 ${esc(BIZ.ceo)}</span><span>사업자등록번호 ${esc(BIZ.bizNo)}${no ? ` <a class="biz-check" href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=${no}" ${ext}>사업자정보 확인</a>` : ""}</span><span>통신판매업신고 ${esc(BIZ.mailOrderNo)}</span></p>
         <p><span>주소 ${addr}</span><span>전화 ${tel}</span><span>이메일 ${mail}</span><span>호스팅 GitHub Pages</span></p>
-        <p class="biz-copy">© ${new Date().getFullYear()} ${esc(BIZ.name)}. 모든 사진은 KAI가 직접 찍었습니다.</p>
+        <p class="biz-copy">© ${new Date().getFullYear()} ${esc(BIZ.name)}. 모든 사진은 KAI가 직접 찍었습니다. <a class="biz-privacy" href="privacy.html">개인정보처리방침</a></p>
       </div>`;
   }
   window.taBizInfo = bizInfo; window.taSocialLinks = socialLinks; window.taIcon = icon;

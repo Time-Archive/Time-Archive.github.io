@@ -272,3 +272,13 @@ details.fold > summary::-webkit-details-marker { display: none; }
 .lv-extra { margin: 8px 0 28px; color: var(--muted, #888); }
 .lv-clip > .card:nth-child(n+9) { display: none; }
 .lv-more { margin: 22px auto 0; display: flex; }
+
+/* 개인정보처리방침 (privacy.html) */
+.policy { max-width: 760px; }
+.policy h2 { font-size: 18px; font-weight: 700; margin: 40px 0 12px; }
+.policy h2:first-child { margin-top: 0; }
+.policy p, .policy li { font-size: 15px; line-height: 1.8; color: var(--gray-4); }
+.policy ul { padding-left: 18px; margin: 8px 0; }
+.policy li { margin: 4px 0; }
+.policy a { text-decoration: underline; text-underline-offset: 3px; }
+.biz-copy .biz-privacy { margin-left: 10px; font-weight: 600; }
