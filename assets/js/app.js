@@ -427,6 +427,11 @@
     const p = K.items.find((x) => x.id === param("id"));
     if (!p) { app.innerHTML = `<div class="wrap" style="padding:80px 0">${empty(`${K.noun}을 찾을 수 없습니다.`)}<p style="text-align:center"><a class="more" href="${K.list}">${K.title}로</a></p></div>`; return; }
     document.title = `${p.scientificName} — 플랜티멀X카이`;
+    { // 검색 결과 설명문 (구글은 렌더링된 내용을 읽음)
+      const md = document.querySelector('meta[name="description"]');
+      const bits = [p.koreanName, p.scientificName, p.family, p.locality ? `산지 ${p.locality}` : p.nativeRange && `자생지 ${p.nativeRange}`].filter(Boolean);
+      if (md) md.setAttribute("content", `${bits.join(" · ")}. 날짜별 사진 기록과 구매 정보 — 플랜티멀X카이`);
+    }
     const c = catOf(p.category, K);
     const photos = photosOf(p);
     const cv = cover(p);
