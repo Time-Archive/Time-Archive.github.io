@@ -7,7 +7,7 @@ for (const f of ["plants.js", ...fs.readdirSync(path.join(root, "data")).filter(
 const BASE = "https://time-archive.github.io/";
 const last = (p) => [...(p.photos || [])].map((x) => x.date).filter(Boolean).sort().at(-1) || p.addedAt || "";
 const urls = [
-  ["", "1.0", "weekly"], ["plants.html", "0.9", "weekly"], ["vivariums.html", "0.7", "monthly"], ["animals.html", "0.6", "monthly"],
+  ["", "1.0", "weekly"], ["plants.html", "0.9", "weekly"], ["beginner.html", "0.8", "weekly"], ["vivariums.html", "0.7", "monthly"], ["animals.html", "0.6", "monthly"],
   ["notice.html", "0.7", "weekly"], ["contact.html", "0.6", "monthly"],
 ].map(([u, pr, f]) => ({ loc: BASE + u, pr, f, lm: "" }));
 (window.TA_PLANTS || []).forEach((p) => urls.push({ loc: `${BASE}plant.html?id=${encodeURIComponent(p.id)}`, pr: "0.8", f: "weekly", lm: last(p) }));

@@ -36,6 +36,18 @@
   };
   const catOf = (k, K = KP) => K.cats.find((c) => c.key === k) || { key: k, ko: k || "기타", en: k || "Others" };
 
+  // 난이도 (data/levels.js): beginner 입문 / mid 중급 이상 / adv 고급
+  const LV = window.TA_LEVELS || { groups: [], adv: { genera: [] }, skip: [] };
+  const gname = (p) => String(p.genus || "").replace(/^Genus\s+/, "");
+  const inGroup = (g, p) => (g.ids || []).includes(p.id) || (g.genera || []).includes(gname(p)) || (g.categories || []).includes(p.category);
+  const levelOf = (p) => {
+    if (!p || (LV.skip || []).includes(p.category) || !PLANTS.includes(p)) return null;
+    const g = (LV.groups || []).find((x) => inGroup(x, p));
+    if (g) return { lv: "beginner", label: "입문 추천", group: g };
+    if ((LV.adv.genera || []).includes(gname(p))) return { lv: "adv", label: "고급" };
+    return { lv: "mid", label: "중급 이상" };
+  };
+
   // TDWG level 3 경계 데이터: 저장소에 data/tdwg-level3.geojson 이 있으면 우선 사용, 없으면 CDN
   const TDWG_SOURCES = [
     "data/tdwg-level3.geojson",
@@ -168,7 +180,7 @@
         <a class="brand" href="index.html" aria-label="플랜티멀X카이 홈"><img src="assets/img/logo-plantimal-mark.png?v=12" alt="플랜티멀X카이"><span class="pxk">PLANTIMAL <b>X</b> KAI</span></a>
         <nav class="nav">
           <a class="${on(["home"])} home-link" href="index.html">Home</a>
-          <a class="${on(["plants", "plant"])}" href="plants.html">식물<span class="l"> 아카이브</span></a>
+          <a class="${on(["plants", "plant", "beginner"])}" href="plants.html">식물<span class="l"> 아카이브</span></a>
           <a class="${on(["vivariums", "vivarium"])}" href="vivariums.html">비바리움<span class="l"> 아카이브</span></a>
           <a class="${on(["animals", "animal"])}" href="animals.html">생물<span class="l"> 아카이브</span></a>
           <a class="${on(["notice"])}" href="notice.html">공지<span class="l">사항</span></a>
@@ -292,7 +304,7 @@
         <p>${esc(K.intro)}</p>
       </div></div>
       <div class="toolbar"><div class="wrap">
-        <div class="catnav">${CATS.map((c) => `<a class="chip dark" href="#${c.key}">${c.en}<span class="n">${ITEMS.filter((p) => p.category === c.key).length}</span></a>`).join("")}</div>
+        <div class="catnav">${CATS.map((c) => `<a class="chip dark" href="#${c.key}">${c.en}<span class="n">${ITEMS.filter((p) => p.category === c.key).length}</span></a>`).join("")}${K === KP && LV.groups.length ? `<a class="chip lv-chip" href="beginner.html">입문자 추천 →</a>` : ""}</div>
         <input class="search" type="search" placeholder="학명 · 국명 · 태그 검색" aria-label="검색">
       </div></div>
       <div class="wrap">
@@ -474,6 +486,7 @@
               ${dl("채집자 · 번호", esc(p.collector))}
               ${dl("입수처", esc(p.vendor))}
               ${dl("최근 기록", fmtDate(updated(p)))}
+              ${(() => { const L = levelOf(p); return L ? dl("난이도", `<a class="lv lv-${L.lv}" href="beginner.html${L.lv === "beginner" ? "#" + L.group.key : "#levels"}">${L.label}</a>${L.group ? ` <span class="lv-place">${esc(L.group.place)}</span>` : ""}`) : ""; })()}
             </dl>
             ${buyBtn(p)}
             <div class="tags">${(() => { const all = tagsOf(p, K), many = (p.origin || []).length > 12; return all.filter((t) => !(many && t.t === "origin")).map((t) => chip(t, "", K)).join("") + (many ? `<span class="chip more-regions">자생지 ${p.origin.length}개 지역 · 지도 참고</span>` : ""); })()}</div>
@@ -762,11 +775,46 @@
     c.addEventListener("click", async () => { try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = "복사했습니다"; } catch (e) { c.textContent = c.dataset.copy; } });
   }
 
+
+  /* ---------- 입문자 추천 (data/levels.js) ---------- */
+  function beginner() {
+    const app = $("#app");
+    document.title = "입문자 추천 식물 — 플랜티멀X카이";
+    const sortP = (l) => l.sort((a, b) => cmp(a.category, b.category) || cmp(a.genus, b.genus) || cmp(a.scientificName, b.scientificName));
+    const groups = LV.groups.map((g) => ({ g, items: sortP(PLANTS.filter((p) => levelOf(p) && levelOf(p).group === g)) }));
+    const adv = sortP(PLANTS.filter((p) => (levelOf(p) || {}).lv === "adv"));
+    app.innerHTML = `
+      <div class="page-head"><div class="wrap">
+        <span class="eyebrow">For Beginners</span>
+        <h1>입문자 추천 식물</h1>
+        <p>비바리움을 처음 시작하신다면 이 식물들부터 추천드려요. 자리마다 맞는 식물이 달라서, 놓을 위치와 함께 묶었습니다.</p>
+        <div class="catnav lv-nav">${groups.map(({ g, items }) => `<a class="chip dark" href="#${g.key}">${esc(g.title)}<span class="n">${items.length}</span></a>`).join("")}<a class="chip dark" href="#levels">중급 · 고급</a></div>
+      </div></div>
+      <div class="wrap">
+        ${groups.map(({ g, items }, i) => `
+          <section class="cat lv-group" id="${g.key}">
+            <div class="cat-head"><span class="no">${String(i + 1).padStart(2, "0")}</span><h2>${esc(g.title)}</h2><span class="count">${items.length}종</span></div>
+            <div class="lv-tip"><span class="lv-place">${esc(g.place)}</span><p>${esc(g.note)}</p></div>
+            ${items.length ? `<div class="grid${items.length > 8 ? " lv-clip" : ""}">${items.map(plantCard).join("")}</div>${items.length > 8 ? `<button class="btn lv-more" type="button" data-more>${items.length}종 모두 보기</button>` : ""}` : ""}
+          </section>`).join("")}
+        ${LV.extra ? `<p class="lv-extra">${esc(LV.extra)}</p>` : ""}
+        <section class="cat lv-group" id="levels">
+          <div class="cat-head"><span class="no">+</span><h2>중급 · 고급</h2></div>
+          <div class="lv-tip"><span class="lv-place">중급 이상</span><p>${esc(LV.mid.note)} 식물 상세페이지의 ‘난이도’ 항목에서 확인할 수 있어요.</p></div>
+          <div class="lv-tip"><span class="lv-place lv-adv">고급</span><p>${esc(LV.adv.note)}</p></div>
+          ${adv.length ? `<div class="grid">${adv.map(plantCard).join("")}</div>` : ""}
+          <p class="lv-extra">키우다 궁금한 점은 <a href="contact.html">Contact</a>의 톡톡으로 편하게 물어봐 주세요.</p>
+        </section>
+      </div>`;
+    if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }, 60);
+    app.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => { b.previousElementSibling.classList.remove("lv-clip"); b.remove(); }));
+  }
+
   /* ---------- boot ---------- */
   const page = document.body.dataset.page;
   chrome(page);
   ({
-    home, vivariums, vivarium, notice, contact,
+    home, vivariums, vivarium, notice, contact, beginner,
     plants: () => archive(KP), plant: () => detail(KP),
     animals: () => archive(KA), animal: () => detail(KA),
   }[page] || (() => {}))();

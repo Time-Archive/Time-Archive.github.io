@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://time-archive.github.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://time-archive.github.io/plants.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://time-archive.github.io/beginner.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://time-archive.github.io/vivariums.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://time-archive.github.io/animals.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://time-archive.github.io/notice.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
