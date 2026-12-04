@@ -2,6 +2,7 @@
    - beginner: 입문 추천 — groups 의 순서대로 입문자 추천 페이지(beginner.html)에 묶여 나옵니다.
    - adv: 고급 — 벌브가 없고 잎이 얇아 수분 저장이 어려운 착생 난초
    - 나머지 식물(코덱스 제외)은 중급 이상.
+   사진이 없는 식물은 입문자 추천 페이지에 나오지 않습니다 (사진을 올리면 자동으로 나옴).
    식물을 새로 올리면 속(genus)이나 id 를 아래 목록에 넣으면 됩니다. */
 window.TA_LEVELS = {
   groups: [
@@ -19,10 +20,11 @@ window.TA_LEVELS = {
       ids: ["anb"], // 아누비아스 나나
     },
     {
-      key: "bromeliad", title: "브로멜리아드 전종",
+      key: "bromeliad", title: "브로멜리아드",
       place: "어디든",
-      note: "브로멜리아드는 전부 입문용으로 추천합니다.",
+      note: "브로멜리아드는 대부분 입문용으로 추천합니다.",
       categories: ["bromeliad"],
+      except: ["Billbergia", "Dyckia"],
     },
     {
       key: "bulb-orchid", title: "벌브가 있는 난초",
@@ -34,13 +36,13 @@ window.TA_LEVELS = {
       key: "dry-orchid", title: "건조한 곳에 붙이는 착생 난초",
       place: "비바리움 상단 · 통풍이 잘되고 물이 바로 마르는 곳",
       note: "뿌리가 빨리 마르는 자리를 좋아합니다. 유목 위쪽에 붙여 주세요.",
-      genera: ["Aerangis", "Phalaenopsis", "Vanda"],
+      genera: ["Aerangis", "Phalaenopsis", "Vanda", "Schoenorchis"], // Schoenorchis fragrans = 소양시란
     },
     {
       key: "fern", title: "자생 고사리 · 석송",
       place: "비바리움 중·하단",
       note: "우리나라 자생 고사리 중 튼튼한 종류입니다. 잎이 얇고 작고 하늘하늘한 고사리는 조금 어려울 수 있어요.",
-      ids: ["asc", "at", "dl", "drf", "pc", "ld", "hs", "lt", "ne", "pos", "pj", "pyp", "pl"],
+      ids: ["asc", "at", "dl", "drf", "pc", "ld", "hs", "lt", "ne", "pos", "pyp", "pl"], // pj 피로시아 sp. '재팬'은 어려운 석위라 제외,
     },
   ],
   extra: "셀라기넬라 중에서는 운시나타(Selaginella uncinata)가 가장 쉽습니다.",

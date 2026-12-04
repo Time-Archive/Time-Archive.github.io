@@ -54,3 +54,8 @@ html[data-theme="dark"] .theme-btn .i-moon { display: none; }
 img.logo-dark { display: none; }
 html[data-theme="dark"] img.logo-dark { display: block; }
 html[data-theme="dark"] img.logo-light { display: none; }
+
+/* 사진 없는 식물 자리: 흰 줄무늬 대신 어두운 톤 (2026-12-04) */
+html[data-theme="dark"] .ph { background: repeating-linear-gradient(135deg, #1a1b18 0 14px, #20211e 14px 28px); }
+html[data-theme="dark"] .ph.ph-soon { color: #8f938a; }
+html[data-theme="dark"] .ph.ph-soon span { background: #141513; border-color: #34362f; }

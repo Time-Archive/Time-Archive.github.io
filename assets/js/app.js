@@ -39,7 +39,7 @@
   // 난이도 (data/levels.js): beginner 입문 / mid 중급 이상 / adv 고급
   const LV = window.TA_LEVELS || { groups: [], adv: { genera: [] }, skip: [] };
   const gname = (p) => String(p.genus || "").replace(/^Genus\s+/, "");
-  const inGroup = (g, p) => (g.ids || []).includes(p.id) || (g.genera || []).includes(gname(p)) || (g.categories || []).includes(p.category);
+  const inGroup = (g, p) => !(g.except || []).includes(gname(p)) && ((g.ids || []).includes(p.id) || (g.genera || []).includes(gname(p)) || (g.categories || []).includes(p.category));
   const levelOf = (p) => {
     if (!p || (LV.skip || []).includes(p.category) || !PLANTS.includes(p)) return null;
     const g = (LV.groups || []).find((x) => inGroup(x, p));
@@ -119,7 +119,7 @@
       <div class="card-img">${p.sample ? '<span class="badge">SAMPLE</span>' : ""}${imgOrPh(p, p.scientificName)}</div>
       <div class="card-body">
         <h3 class="sci">${sci(p.scientificName)}</h3>
-        <span class="card-meta">${p.buy && isOut(p) ? '<b class="sold-tag">품절</b> · ' : ""}${esc([p.koreanName, fmtDate(updated(p))].filter(Boolean).join(" · "))}</span>
+        <span class="card-meta">${p.buy && isOut(p) ? '<b class="sold-tag">품절</b> · ' : ""}${esc([p.koreanName, p.locality && K.items.some((o) => o !== p && o.scientificName === p.scientificName) ? p.locality : "", fmtDate(updated(p))].filter(Boolean).join(" · "))}</span>
       </div>
     </a>`;
   const plantCard = itemCard(KP);
@@ -304,7 +304,7 @@
         <p>${esc(K.intro)}</p>
       </div></div>
       <div class="toolbar"><div class="wrap">
-        <div class="catnav">${CATS.map((c) => `<a class="chip dark" href="#${c.key}">${c.en}<span class="n">${ITEMS.filter((p) => p.category === c.key).length}</span></a>`).join("")}${K === KP && LV.groups.length ? `<a class="chip lv-chip" href="beginner.html">입문자 추천 →</a>` : ""}</div>
+        <div class="catnav">${K === KP && LV.groups.length ? `<a class="chip lv-chip" href="beginner.html">입문자 추천 →</a>` : ""}${CATS.map((c) => `<a class="chip dark" href="#${c.key}">${c.en}<span class="n">${ITEMS.filter((p) => p.category === c.key).length}</span></a>`).join("")}</div>
         <input class="search" type="search" placeholder="학명 · 국명 · 태그 검색" aria-label="검색">
       </div></div>
       <div class="wrap">
@@ -781,8 +781,8 @@
     const app = $("#app");
     document.title = "입문자 추천 식물 — 플랜티멀X카이";
     const sortP = (l) => l.sort((a, b) => cmp(a.category, b.category) || cmp(a.genus, b.genus) || cmp(a.scientificName, b.scientificName));
-    const groups = LV.groups.map((g) => ({ g, items: sortP(PLANTS.filter((p) => levelOf(p) && levelOf(p).group === g)) }));
-    const adv = sortP(PLANTS.filter((p) => (levelOf(p) || {}).lv === "adv"));
+    const groups = LV.groups.map((g) => ({ g, items: sortP(PLANTS.filter((p) => cover(p) && levelOf(p) && levelOf(p).group === g)) }));
+    const adv = sortP(PLANTS.filter((p) => cover(p) && (levelOf(p) || {}).lv === "adv"));
     app.innerHTML = `
       <div class="page-head"><div class="wrap">
         <span class="eyebrow">For Beginners</span>
