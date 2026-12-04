@@ -165,7 +165,7 @@
     const on = (keys) => (keys.includes(page) ? "on" : "");
     $("#header").innerHTML = `
       <header class="site-header"><div class="wrap">
-        <a class="brand" href="index.html" aria-label="Time Archive 홈"><img class="logo-light" src="assets/img/logo-trim.png?v=10" alt="Time Archive"><img class="logo-dark" src="assets/img/logo-trim-dark.png?v=11" alt="Time Archive"></a>
+        <a class="brand" href="index.html" aria-label="플랜티멀X카이 홈"><img src="assets/img/logo-plantimal-mark.png?v=12" alt="플랜티멀X카이"><span class="pxk">PLANTIMAL <b>X</b> KAI</span></a>
         <nav class="nav">
           <a class="${on(["home"])}" href="index.html">Home</a>
           <a class="${on(["plants", "plant"])}" href="plants.html">식물<span class="l"> 아카이브</span></a>
@@ -177,8 +177,8 @@
     if (window.taThemeMount) window.taThemeMount();
     $("#footer").innerHTML = `
       <footer class="site-footer"><div class="wrap">
-        <b><span>Time</span> Archive</b>
-        <small>식물과 비바리움, 생물의 시간을 기록하고, 보관합니다. © ${new Date().getFullYear()} Time Archive</small>
+        <b>PLANTIMAL <span>X</span> KAI</b>
+        <small>식물과 비바리움, 생물의 시간을 기록하고, 보관합니다. © ${new Date().getFullYear()} 플랜티멀X카이</small>
       </div></footer>`;
   }
 
@@ -417,7 +417,7 @@
     const isPlant = K === KP;
     const p = K.items.find((x) => x.id === param("id"));
     if (!p) { app.innerHTML = `<div class="wrap" style="padding:80px 0">${empty(`${K.noun}을 찾을 수 없습니다.`)}<p style="text-align:center"><a class="more" href="${K.list}">${K.title}로</a></p></div>`; return; }
-    document.title = `${p.scientificName} — Time Archive`;
+    document.title = `${p.scientificName} — 플랜티멀X카이`;
     const c = catOf(p.category, K);
     const photos = photosOf(p);
     const cv = cover(p);
@@ -495,7 +495,7 @@
         </div>
       </div></section>` : ""}
       <section class="section"><div class="wrap">
-        <div class="section-head"><div><span class="eyebrow">Time Archive</span><h2>시간의 기록<small>${photos.length} photos</small></h2></div></div>
+        <div class="section-head"><div><span class="eyebrow">Time Record</span><h2>시간의 기록<small>${photos.length} photos</small></h2></div></div>
         ${hasFlowerTab ? `
         <div class="tabs" role="tablist">
           <button class="tab on" role="tab" data-tab="time">기록 <span>${photos.length}</span></button>
@@ -577,7 +577,7 @@
     const app = $("#app");
     const v = VIVS.find((x) => x.id === param("id"));
     if (!v) { app.innerHTML = `<div class="wrap" style="padding:80px 0">${empty("비바리움을 찾을 수 없습니다.")}</div>`; return; }
-    document.title = `${v.name} — Time Archive`;
+    document.title = `${v.name} — 플랜티멀X카이`;
     const photos = photosOf(v);
     const cv = photos[0];
     const planted = (v.plants || []).map((id) => PLANTS.find((p) => p.id === id)).filter(Boolean);
@@ -611,7 +611,7 @@
         </div>
       </div>
       <section class="section"><div class="wrap">
-        <div class="section-head"><div><span class="eyebrow">Time Archive</span><h2>시간의 기록<small>${photos.length} photos</small></h2></div></div>
+        <div class="section-head"><div><span class="eyebrow">Time Record</span><h2>시간의 기록<small>${photos.length} photos</small></h2></div></div>
         ${timeline(photos)}
       </div></section>
       ${planted.length ? `

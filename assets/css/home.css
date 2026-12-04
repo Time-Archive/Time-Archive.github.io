@@ -149,3 +149,10 @@ footer.closing { height: auto !important; min-height: 0 !important; padding-top:
 @media (max-width: 1023px) { main > section.section:not(.hero) { padding: 64px 0; } }
 @media (max-width: 639px) { main > section.section:not(.hero) { padding: 48px 0; } footer.closing { padding-top: 48px; } }
 .rec__no { margin-left: 8px; font-variant-numeric: tabular-nums; opacity: .6; font-size: .9em; }
+
+/* 상호: 플랜티멀X카이 (KAI 12/4 — 매장 로고 계약상 사이트도 플랜티멀X카이로) */
+.nav__bar .nav__logo { display: inline-flex; align-items: center; gap: 10px; }
+.pxk { font-family: var(--font-text); font-weight: 700; font-size: 13px; letter-spacing: .16em; white-space: nowrap; }
+.pxk b { color: var(--p-accent); font-weight: 700; }
+.footer__word { font-family: var(--font-text); font-style: normal; font-weight: 700; font-size: 32px; letter-spacing: .12em; }
+@media (max-width: 639px) { .nav__bar .pxk { display: none; } .footer__word { font-size: 24px; } }

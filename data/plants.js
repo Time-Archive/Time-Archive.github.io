@@ -50,7 +50,7 @@ window.TA_PLANTS = [
     buy: "https://smartstore.naver.com/plantimalxkai/products/13891694480",
     price: 35000,
     photos: [{"src": "images/plants/aerangis-citrata/2026-03-26-leaf.jpg", "date": "2026-03-26", "caption": ""}],
-    flowers: [{"src": "images/plants/aerangis-citrata/2026-03-26-01.jpg", "date": "2026-03-26", "caption": "", "credit": "Time Archive (KAI)"}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Aerangis_citrata_Orchi_002.jpg/960px-Aerangis_citrata_Orchi_002.jpg", "caption": "", "credit": "Orchi", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "link": "https://commons.wikimedia.org/wiki/File:Aerangis_citrata_Orchi_002.jpg"}],
+    flowers: [{"src": "images/plants/aerangis-citrata/2026-03-26-01.jpg", "date": "2026-03-26", "caption": "", "credit": "플랜티멀X카이 (KAI)"}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Aerangis_citrata_Orchi_002.jpg/960px-Aerangis_citrata_Orchi_002.jpg", "caption": "", "credit": "Orchi", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "link": "https://commons.wikimedia.org/wiki/File:Aerangis_citrata_Orchi_002.jpg"}],
   },
   {
     id: "af",
@@ -386,7 +386,7 @@ window.TA_PLANTS = [
     buy: "https://smartstore.naver.com/plantimalxkai/products/13891694552",
     price: 55000,
     photos: [{"src": "images/plants/dryadella-zebrina/2026-03-30-01.jpg", "date": "2026-03-30", "caption": ""}, {"src": "images/plants/dryadella-zebrina/2026-03-30-02.jpg", "date": "2026-03-30", "caption": ""}],
-    flowers: [{"src": "images/plants/dryadella-zebrina/2026-03-30-01.jpg", "date": "2026-03-30", "caption": "", "credit": "Time Archive (KAI)"}, {"src": "images/plants/dryadella-zebrina/2026-03-30-02.jpg", "date": "2026-03-30", "caption": "", "credit": "Time Archive (KAI)"}],
+    flowers: [{"src": "images/plants/dryadella-zebrina/2026-03-30-01.jpg", "date": "2026-03-30", "caption": "", "credit": "플랜티멀X카이 (KAI)"}, {"src": "images/plants/dryadella-zebrina/2026-03-30-02.jpg", "date": "2026-03-30", "caption": "", "credit": "플랜티멀X카이 (KAI)"}],
   },
   {
     id: "es",
@@ -434,7 +434,7 @@ window.TA_PLANTS = [
     buy: "https://smartstore.naver.com/plantimalxkai/products/13891694555",
     price: 21000,
     photos: [{"src": "images/plants/masdevallia-sp-snow-bird/2026-03-30-01.jpg", "date": "2026-03-30", "caption": ""}, {"src": "images/plants/masdevallia-sp-snow-bird/2026-03-21-01.jpg", "date": "2026-03-21", "caption": ""}],
-    flowers: [{"src": "images/plants/masdevallia-sp-snow-bird/2026-03-30-01.jpg", "date": "2026-03-30", "caption": "", "credit": "Time Archive (KAI)"}],
+    flowers: [{"src": "images/plants/masdevallia-sp-snow-bird/2026-03-30-01.jpg", "date": "2026-03-30", "caption": "", "credit": "플랜티멀X카이 (KAI)"}],
   },
   {
     id: "ms",

@@ -27,7 +27,7 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     buy: "https://smartstore.naver.com/plantimalxkai/products/13891694250",
     price: 50000,
     photos: [{"src": "images/plants/acanthaceae-sp-type-a/2026-12-04-01.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/acanthaceae-sp-type-a/2026-12-04-02.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/acanthaceae-sp-type-a/2026-12-04-03.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/acanthaceae-sp-type-a/2026-11-24-01.jpg", "date": "2026-11-24", "caption": "자연 발아한 실생 떡잎 (셀프 시딩)", "noCover": true}, {"src": "images/plants/acanthaceae-sp-type-a/2026-11-18-01.jpg", "date": "2026-11-18", "caption": ""}, {"src": "images/plants/acanthaceae-sp-type-a/2026-11-18-02.jpg", "date": "2026-11-18", "caption": ""}, {"src": "images/plants/acanthaceae-sp-type-a/2026-11-18-03.jpg", "date": "2026-11-18", "caption": ""}, {"src": "images/plants/acanthaceae-sp-type-a/2026-11-18-04.jpg", "date": "2026-11-18", "caption": ""}],
-    flowers: [{"src": "images/plants/acanthaceae-sp-type-a/2026-11-18-03.jpg", "date": "2026-11-18", "caption": "", "credit": "Time Archive (KAI)"}, {"src": "images/plants/acanthaceae-sp-type-a/2026-11-18-04.jpg", "date": "2026-11-18", "caption": "", "credit": "Time Archive (KAI)"}],
+    flowers: [{"src": "images/plants/acanthaceae-sp-type-a/2026-11-18-03.jpg", "date": "2026-11-18", "caption": "", "credit": "플랜티멀X카이 (KAI)"}, {"src": "images/plants/acanthaceae-sp-type-a/2026-11-18-04.jpg", "date": "2026-11-18", "caption": "", "credit": "플랜티멀X카이 (KAI)"}],
   },
   {
     id: "as",

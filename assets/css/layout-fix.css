@@ -167,3 +167,10 @@ details.fold > summary::-webkit-details-marker { display: none; }
 /* 입수처(vendor) 태그 */
 .chip[data-t="vendor"]::before { content: "⇲"; font-size: 11px; color: var(--green); }
 .chip.on[data-t="vendor"]::before { color: #fff; }
+
+/* 상호: 플랜티멀X카이 (2026-12-04) */
+.brand img { height: 46px; }
+.brand .pxk { font-weight: 700; font-size: 13px; letter-spacing: .16em; white-space: nowrap; }
+.brand .pxk b { color: var(--green); }
+.site-footer b { font-family: var(--sans); font-style: normal; font-size: 18px; letter-spacing: .12em; font-weight: 700; }
+@media (max-width: 760px) { .brand img { height: 36px; } .brand .pxk { display: none; } }
