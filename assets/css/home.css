@@ -168,3 +168,6 @@ footer.closing { height: auto !important; min-height: 0 !important; padding-top:
 .footer__biz .biz a { text-decoration: underline; text-underline-offset: 3px; }
 .footer__biz .biz .biz-check { margin-left: 6px; font-size: 11.5px; }
 .footer__biz .biz .biz-copy { margin-top: 8px; }
+
+/* 중간 폭 화면에서 메뉴와 '스마트스토어' 글자가 겹치지 않게 (2026-12-04) */
+@media (max-width: 1180px) { .nav__actions > .nav__link { display: none; } }
