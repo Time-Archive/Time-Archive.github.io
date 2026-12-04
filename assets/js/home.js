@@ -133,12 +133,15 @@
       li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") go(i); });
       li.addEventListener("focusin", () => go(i));
     });
+    const narrow = matchMedia("(max-width: 639px)");
     const mark = () => {
       const i = Math.round(pics.scrollLeft / Math.max(1, pics.clientWidth));
-      items.forEach((li, k) => li.classList.toggle("is-on", k === i));
+      const pg = narrow.matches ? 3 : items.length; // 모바일: 목록은 3줄씩, 지금 사진이 든 3줄을 보여 줌
+      items.forEach((li, k) => { li.classList.toggle("is-on", k === i); li.hidden = Math.floor(k / pg) !== Math.floor(i / pg); });
       if (count) count.textContent = `${i + 1} / ${items.length}`;
     };
     pics.addEventListener("scroll", mark, { passive: true });
+    narrow.addEventListener("change", mark);
     mark();
 
     // 자동 넘김: 3.5초마다 다음 사진 (마지막 다음은 처음). 마우스·손가락·포커스가 닿으면 멈추고, 멈춤 버튼으로 끄고 켬
