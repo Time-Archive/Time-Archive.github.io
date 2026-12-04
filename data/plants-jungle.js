@@ -2418,7 +2418,7 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     notes: "",
     sources: [{"title": "POWO — Homalomena (속)", "url": "https://powo.science.kew.org/results?q=Homalomena", "note": "속 정보"}],
     addedAt: "2026-12-01",
-    photos: [],
+    photos: [{"src": "images/plants/homalomena-sp-black-kepulauan-riau/2026-12-04-01.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/homalomena-sp-black-kepulauan-riau/2026-12-04-02.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/homalomena-sp-black-kepulauan-riau/2026-12-04-03.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/homalomena-sp-black-kepulauan-riau/2026-12-04-04.jpg", "date": "2026-12-04", "caption": ""}],
     flowers: [],
   },
   {
