@@ -1522,7 +1522,7 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     sources: [{"title": "POWO — Piper (속)", "url": "https://powo.science.kew.org/results?q=Piper", "note": "속 정보"}],
     addedAt: "2026-11-24",
     buy: "https://smartstore.naver.com/plantimalxkai/products/13916650982",
-    price: 50000,
+    price: 60000,
     photos: [{"src": "images/plants/piper-sp-luxurians/2026-12-04-01.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/piper-sp-luxurians/2026-12-04-02.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/piper-sp-luxurians/2026-11-24-01.jpg", "date": "2026-11-24", "caption": ""}, {"src": "images/plants/piper-sp-luxurians/2026-11-24-02.jpg", "date": "2026-11-24", "caption": ""}, {"src": "images/plants/piper-sp-luxurians/2026-11-24-03.jpg", "date": "2026-11-24", "caption": ""}, {"src": "images/plants/piper-sp-luxurians/2026-11-24-04.jpg", "date": "2026-11-24", "caption": ""}, {"src": "images/plants/piper-sp-luxurians/2026-11-24-05.jpg", "date": "2026-11-24", "caption": ""}],
     flowers: [],
   },
