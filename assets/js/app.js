@@ -207,7 +207,7 @@
   }
 
   /* ---------- 사업자 정보 · 연락처: assets/js/biz.js ---------- */
-  const BIZ = window.TA_BIZ || {}, L = BIZ.links || {}, ext = 'target="_blank" rel="noopener"';
+  const BIZ = window.TA_BIZ || {}, LINKS = BIZ.links || {}, ext = 'target="_blank" rel="noopener"';
   const icon = window.taIcon, socialLinks = window.taSocialLinks, bizInfo = window.taBizInfo;
 
   /* ---------- lightbox ---------- */
@@ -746,14 +746,14 @@
       </div></section>
       <section class="section"><div class="wrap">
         <div class="ct-grid">
-          ${L.talk ? card("talk", "네이버 톡톡 (상담)", "톡톡으로 문의하기", L.talk, ext) : ""}
-          ${L.kakao ? card("kakao", "카카오톡 오픈채팅", "오픈채팅 참여하기", L.kakao, ext) : ""}
+          ${LINKS.talk ? card("talk", "네이버 톡톡 (상담)", "톡톡으로 문의하기", LINKS.talk, ext) : ""}
+          ${LINKS.kakao ? card("kakao", "카카오톡 오픈채팅", "오픈채팅 참여하기", LINKS.kakao, ext) : ""}
           ${card("tel", "전화", BIZ.tel, `tel:${(BIZ.tel || "").replace(/[^0-9]/g, "")}`)}
           ${card("mail", "이메일", BIZ.email, `mailto:${BIZ.email}`)}
-          ${card("insta", "인스타그램", "@plantimal_kai", L.instagram, ext)}
-          ${card("blog", "네이버 블로그", "thekaiexotics", L.blog, ext)}
-          ${card("store", "스마트스토어", "플랜티멀X카이", L.smartstore, ext)}
-          ${card("place", "네이버 플레이스", "매장 위치·리뷰", L.place, ext)}
+          ${card("insta", "인스타그램", "@plantimal_kai", LINKS.instagram, ext)}
+          ${card("blog", "네이버 블로그", "thekaiexotics", LINKS.blog, ext)}
+          ${card("store", "스마트스토어", "플랜티멀X카이", LINKS.smartstore, ext)}
+          ${card("place", "네이버 플레이스", "매장 위치·리뷰", LINKS.place, ext)}
         </div>
       </div></section>
       <section class="section" id="visit"><div class="wrap">
@@ -762,14 +762,14 @@
           <div>
             <p class="visit-addr">${esc(BIZ.address)}<br><span>${esc(BIZ.name)}</span></p>
             <div class="visit-btns">
-              <a class="btn fill" href="${L.place}" ${ext}>${icon("place")}네이버 지도에서 보기</a>
+              <a class="btn fill" href="${LINKS.place}" ${ext}>${icon("place")}네이버 지도에서 보기</a>
               <a class="btn" href="https://map.kakao.com/?q=${encodeURIComponent(BIZ.address)}" ${ext}>카카오맵</a>
               <button class="btn" type="button" data-copy="${esc(BIZ.address)}">주소 복사</button>
             </div>
           </div>
           <dl class="visit-info">
             <dt>운영 시간</dt><dd>${(BIZ.open || []).map(([k, v]) => `<span class="oh"><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</dd>
-            ${BIZ.visitNote ? `<dt>방문 안내</dt><dd>${esc(BIZ.visitNote)}${L.talk ? ` <a href="${L.talk}" ${ext}>톡톡 열기</a>` : ""}</dd>` : ""}
+            ${BIZ.visitNote ? `<dt>방문 안내</dt><dd>${esc(BIZ.visitNote)}${LINKS.talk ? ` <a href="${LINKS.talk}" ${ext}>톡톡 열기</a>` : ""}</dd>` : ""}
             ${BIZ.directions ? `<dt>오시는 길</dt><dd>${esc(BIZ.directions)}</dd>` : ""}
             ${BIZ.parking ? `<dt>주차</dt><dd>${esc(BIZ.parking)}</dd>` : ""}
             <dt>상담</dt><dd>${esc(BIZ.hours || "")}</dd>
