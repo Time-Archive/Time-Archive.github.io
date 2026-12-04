@@ -167,20 +167,29 @@
       <header class="site-header"><div class="wrap">
         <a class="brand" href="index.html" aria-label="플랜티멀X카이 홈"><img src="assets/img/logo-plantimal-mark.png?v=12" alt="플랜티멀X카이"><span class="pxk">PLANTIMAL <b>X</b> KAI</span></a>
         <nav class="nav">
-          <a class="${on(["home"])}" href="index.html">Home</a>
+          <a class="${on(["home"])} home-link" href="index.html">Home</a>
           <a class="${on(["plants", "plant"])}" href="plants.html">식물<span class="l"> 아카이브</span></a>
           <a class="${on(["vivariums", "vivarium"])}" href="vivariums.html">비바리움<span class="l"> 아카이브</span></a>
           <a class="${on(["animals", "animal"])}" href="animals.html">생물<span class="l"> 아카이브</span></a>
+          <a class="${on(["notice"])}" href="notice.html">공지<span class="l">사항</span></a>
+          <a class="${on(["contact"])}" href="contact.html">Contact</a>
         </nav>
         <span class="nav-theme" data-theme-slot></span>
       </div></header>`;
     if (window.taThemeMount) window.taThemeMount();
     $("#footer").innerHTML = `
       <footer class="site-footer"><div class="wrap">
-        <b>PLANTIMAL <span>X</span> KAI</b>
-        <small>식물과 비바리움, 생물의 시간을 기록하고, 보관합니다. © ${new Date().getFullYear()} 플랜티멀X카이</small>
+        <div class="foot-top">
+          <b>PLANTIMAL <span>X</span> KAI</b>
+          <nav class="foot-links" aria-label="바로가기">${socialLinks()}</nav>
+        </div>
+        ${bizInfo()}
       </div></footer>`;
   }
+
+  /* ---------- 사업자 정보 · 연락처: assets/js/biz.js ---------- */
+  const BIZ = window.TA_BIZ || {}, L = BIZ.links || {}, ext = 'target="_blank" rel="noopener"';
+  const icon = window.taIcon, socialLinks = window.taSocialLinks, bizInfo = window.taBizInfo;
 
   /* ---------- lightbox ---------- */
   function lightbox(list) {
@@ -627,11 +636,132 @@
     bindLightbox(app, photos);
   }
 
+
+  /* ---------- 공지사항: 달력 (행사·알림 = data/notices.js, 입고·업데이트 = 사진 날짜로 자동) ---------- */
+  function notice() {
+    const START = "2026-11-18"; // 사진 기록을 사이트에 올리기 시작한 날
+    const byDay = {};
+    const add = (d, item) => { (byDay[d] = byDay[d] || []).push(item); };
+    // 1) 식물: 첫 사진 날짜 = 신규 입고, 이후 날짜 = 사진 업데이트
+    const nu = {}, up = {};
+    PLANTS.forEach((p) => {
+      const ds = [...new Set((p.photos || []).map((x) => x.date).filter(Boolean))].sort();
+      ds.forEach((d, i) => { if (d < START) return; ((i ? up : nu)[d] = (i ? up : nu)[d] || []).push(p); });
+    });
+    new Set([...Object.keys(nu), ...Object.keys(up)]).forEach((d) => add(d, { type: "plants", nu: nu[d] || [], up: up[d] || [] }));
+    // 2) 행사·알림
+    (window.TA_NOTICES || []).forEach((n) => {
+      const s = new Date(n.start + "T00:00:00"), e = new Date((n.end || n.start) + "T00:00:00");
+      for (let t = new Date(s); t <= e; t.setDate(t.getDate() + 1)) add(iso(t), { ...n, type: n.type || "notice" });
+    });
+    const today = iso(new Date());
+    let cur = new Date(); cur.setDate(1);
+    const first = Object.keys(byDay).sort()[0], last = Object.keys(byDay).sort().at(-1);
+    const W = ["일", "월", "화", "수", "목", "금", "토"];
+    const TYPE = { event: "행사", notice: "알림", closed: "휴무" };
+    const label = (it) => it.type === "plants"
+      ? [it.nu.length && `신규 식물 입고 ${it.nu.length}종`, it.up.length && `식물 업데이트 ${it.up.length}종`].filter(Boolean)
+      : [`${it.title}`];
+    const plantLinks = (list) => list.map((p) => `<a href="plant.html?id=${encodeURIComponent(p.id)}">${esc(p.koreanName || p.scientificName)}</a>`).join("");
+    app.innerHTML = `
+      <section class="page-head"><div class="wrap">
+        <span class="eyebrow">Notice</span><h1>공지사항</h1>
+        <p class="lead">행사 일정과 식물 입고·사진 업데이트 소식을 달력으로 모았습니다.</p>
+      </div></section>
+      <section class="section"><div class="wrap">
+        <div class="cal-bar">
+          <button class="cal-nav" data-m="-1" type="button" aria-label="이전 달">‹</button>
+          <h2 class="cal-title" aria-live="polite"></h2>
+          <button class="cal-nav" data-m="1" type="button" aria-label="다음 달">›</button>
+          <span class="cal-key"><i class="k-event"></i>행사 <i class="k-new"></i>신규 입고 <i class="k-up"></i>식물 업데이트</span>
+        </div>
+        <div class="cal" role="grid"></div>
+        <ol class="cal-list"></ol>
+      </div></section>`;
+    const grid = $(".cal", app), list = $(".cal-list", app), title = $(".cal-title", app);
+    function draw() {
+      const y = cur.getFullYear(), m = cur.getMonth();
+      title.textContent = `${y}. ${m + 1}.`;
+      const firstDow = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+      let html = W.map((w, i) => `<div class="cal-w${i === 0 ? " sun" : i === 6 ? " sat" : ""}">${w}</div>`).join("");
+      for (let i = 0; i < firstDow; i++) html += `<div class="cal-d empty"></div>`;
+      for (let d = 1; d <= days; d++) {
+        const key = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, its = byDay[key] || [];
+        const dow = (firstDow + d - 1) % 7;
+        const chips = its.flatMap((it) => it.type === "plants"
+          ? [it.nu.length && `<span class="chip-c k-new">입고 ${it.nu.length}</span>`, it.up.length && `<span class="chip-c k-up">업데이트 ${it.up.length}</span>`]
+          : [`<span class="chip-c k-${it.type}">${esc(it.title)}</span>`]).filter(Boolean).join("");
+        html += `<a class="cal-d${its.length ? " has" : ""}${key === today ? " today" : ""}${dow === 0 ? " sun" : dow === 6 ? " sat" : ""}" ${its.length ? `href="#d-${key}"` : ""}><b>${d}</b>${chips}</a>`;
+      }
+      grid.innerHTML = html;
+      const keys = Object.keys(byDay).filter((k) => k.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).sort();
+      list.innerHTML = keys.length ? keys.map((k) => {
+        const dt = new Date(k + "T00:00:00");
+        const its = byDay[k].filter((it) => it.type === "plants" || it.start === k || (k.endsWith("-01") && it.start < k));
+        if (!its.length) return "";
+        return `<li id="d-${k}"><time datetime="${k}">${m + 1}. ${dt.getDate()}. (${W[dt.getDay()]})${its.some((it) => it.end && it.end !== it.start && it.start === k) ? ` ~ ${fmtShort(its.find((it) => it.end && it.start === k).end)}` : ""}</time><div>${its.map((it) => it.type === "plants"
+          ? `${it.nu.length ? `<details><summary><span class="tag k-new">신규 입고</span>신규 식물 입고 ${it.nu.length}종</summary><p class="pl">${plantLinks(it.nu)}</p></details>` : ""}${it.up.length ? `<details><summary><span class="tag k-up">업데이트</span>식물 업데이트 ${it.up.length}종</summary><p class="pl">${plantLinks(it.up)}</p></details>` : ""}`
+          : `<p class="ev"><span class="tag k-${it.type}">${TYPE[it.type] || "알림"}</span><strong>${it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</strong>${it.place ? `<span class="place">${esc(it.place)}</span>` : ""}${it.note ? `<span class="note">${esc(it.note)}</span>` : ""}</p>`).join("")}</div></li>`;
+      }).join("") : `<li class="none">이 달에 등록된 소식이 없습니다.</li>`;
+      app.querySelector('[data-m="-1"]').disabled = first && iso(new Date(y, m, 0)) < first;
+      app.querySelector('[data-m="1"]').disabled = last && iso(new Date(y, m + 1, 1)) > last;
+    }
+    app.querySelectorAll(".cal-nav").forEach((b) => b.addEventListener("click", () => { cur.setMonth(cur.getMonth() + Number(b.dataset.m)); draw(); }));
+    draw();
+  }
+  function iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+  function fmtShort(s) { const d = new Date(s + "T00:00:00"); return `${d.getMonth() + 1}. ${d.getDate()}.`; }
+
+  /* ---------- Contact · 찾아오시는 길 ---------- */
+  function contact() {
+    const card = (k, t, v, href, extra) => `<a class="ct-card" href="${href}" ${extra || ""}>${icon(k)}<span><small>${t}</small><b>${esc(v)}</b></span></a>`;
+    app.innerHTML = `
+      <section class="page-head"><div class="wrap">
+        <span class="eyebrow">Contact</span><h1>Contact</h1>
+        <p class="lead">구매·상담은 네이버 톡톡으로 남겨 주시면 가장 빠르게 답변드립니다. 상담 시간 ${esc(BIZ.hours || "")}</p>
+      </div></section>
+      <section class="section"><div class="wrap">
+        <div class="ct-grid">
+          ${L.talk ? card("talk", "네이버 톡톡 (상담)", "톡톡으로 문의하기", L.talk, ext) : ""}
+          ${L.kakao ? card("kakao", "카카오톡 오픈채팅", "오픈채팅 참여하기", L.kakao, ext) : ""}
+          ${card("tel", "전화", BIZ.tel, `tel:${(BIZ.tel || "").replace(/[^0-9]/g, "")}`)}
+          ${card("mail", "이메일", BIZ.email, `mailto:${BIZ.email}`)}
+          ${card("insta", "인스타그램", "@plantimal_kai", L.instagram, ext)}
+          ${card("blog", "네이버 블로그", "thekaiexotics", L.blog, ext)}
+          ${card("store", "스마트스토어", "플랜티멀X카이", L.smartstore, ext)}
+          ${card("place", "네이버 플레이스", "매장 위치·리뷰", L.place, ext)}
+        </div>
+      </div></section>
+      <section class="section" id="visit"><div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Visit</span><h2>찾아오시는 길</h2></div></div>
+        <div class="visit">
+          <div>
+            <p class="visit-addr">${esc(BIZ.address)}<br><span>${esc(BIZ.name)}</span></p>
+            <div class="visit-btns">
+              <a class="btn fill" href="${L.place}" ${ext}>${icon("place")}네이버 지도에서 보기</a>
+              <a class="btn" href="https://map.kakao.com/?q=${encodeURIComponent(BIZ.address)}" ${ext}>카카오맵</a>
+              <button class="btn" type="button" data-copy="${esc(BIZ.address)}">주소 복사</button>
+            </div>
+          </div>
+          <dl class="visit-info">
+            <dt>운영 시간</dt><dd>${(BIZ.open || []).map(([k, v]) => `<span class="oh"><b>${esc(k)}</b> ${esc(v)}</span>`).join("")}</dd>
+            ${BIZ.visitNote ? `<dt>방문 안내</dt><dd>${esc(BIZ.visitNote)}${L.talk ? ` <a href="${L.talk}" ${ext}>톡톡 열기</a>` : ""}</dd>` : ""}
+            ${BIZ.directions ? `<dt>오시는 길</dt><dd>${esc(BIZ.directions)}</dd>` : ""}
+            ${BIZ.parking ? `<dt>주차</dt><dd>${esc(BIZ.parking)}</dd>` : ""}
+            <dt>상담</dt><dd>${esc(BIZ.hours || "")}</dd>
+            <dt>행사 일정</dt><dd>주말에는 행사에 나가는 날이 많습니다. <a href="notice.html">공지사항 달력</a>에서 확인해 주세요.</dd>
+          </dl>
+        </div>
+      </div></section>`;
+    const c = app.querySelector("[data-copy]");
+    c.addEventListener("click", async () => { try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = "복사했습니다"; } catch (e) { c.textContent = c.dataset.copy; } });
+  }
+
   /* ---------- boot ---------- */
   const page = document.body.dataset.page;
   chrome(page);
   ({
-    home, vivariums, vivarium,
+    home, vivariums, vivarium, notice, contact,
     plants: () => archive(KP), plant: () => detail(KP),
     animals: () => archive(KA), animal: () => detail(KA),
   }[page] || (() => {}))();

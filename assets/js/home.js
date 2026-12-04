@@ -179,3 +179,10 @@
     setTimeout(() => els.forEach((el) => el.classList.add("rv-in")), 6000); // 안전장치: 혹시 관찰이 멈춰도 6초 뒤엔 모두 보임
   }
 })();
+
+// 푸터: 바로가기 아이콘 + 사업자 정보 (assets/js/biz.js)
+(() => {
+  const s = document.getElementById("biz-slot"), f = document.getElementById("foot-links");
+  if (s && window.taBizInfo) s.outerHTML = window.taBizInfo();
+  if (f && window.taSocialLinks) f.innerHTML = window.taSocialLinks();
+})();
