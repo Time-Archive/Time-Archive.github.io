@@ -141,3 +141,11 @@ html.rv main > section:not(.hero) > .wrap > *, html.rv footer.closing > .wrap > 
 }
 html.rv main > section:not(.hero) > .wrap > .rv-in, html.rv footer.closing > .wrap > .rv-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { html.rv main > section > .wrap > *, html.rv footer.closing > .wrap > * { opacity: 1 !important; transform: none !important; } }
+
+/* 섹션 간격 줄이기 (KAI 12/4: 파트 사이가 너무 김) — 화면 한 장 높이 대신 내용 높이 + 고정 여백 */
+main > section.section:not(.hero) { height: auto !important; min-height: 0 !important; padding: 72px 0 72px; }
+main > section.section:not(.hero) > .wrap { height: auto; min-height: 0; }
+footer.closing { height: auto !important; min-height: 0 !important; padding-top: 72px; }
+@media (max-width: 1023px) { main > section.section:not(.hero) { padding: 64px 0; } }
+@media (max-width: 639px) { main > section.section:not(.hero) { padding: 48px 0; } footer.closing { padding-top: 48px; } }
+.rec__no { margin-left: 8px; font-variant-numeric: tabular-nums; opacity: .6; font-size: .9em; }

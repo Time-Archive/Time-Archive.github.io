@@ -56,32 +56,44 @@
     }
   }
 
-  // 식물 기록: 사진 날짜가 2개 이상인 식물 중 가장 최근에 사진을 더한 1종
-  //  - 날짜마다 한 장(그날 첫 사진), 오래된 날짜부터. 6개 날짜가 넘으면 첫 날짜 + 최근 5개
+  // 식물 기록: 사진 날짜가 2개 이상인 식물 중 최근에 사진을 더한 순서로 4종 (KAI 12/4: 1종 → 4종)
+  //  - 식물마다 날짜별 한 장(그날 첫 사진), 오래된 날짜부터. 6개 날짜가 넘으면 첫 날짜 + 최근 5개
+  //  - 1번 식물의 기록을 다 보여 준 뒤 2번 … 4번, 끝나면 다시 1번. 제목(학명·국명)도 함께 바뀜
   //  - 2.5초마다 다음 사진으로 (마우스를 올리거나 멈춤 버튼을 누르면 멈춤, '동작 줄이기' 설정이면 멈춘 채 시작)
   const stage = document.getElementById("rec-stage"), recName = document.getElementById("record-h");
   if (stage && recName) {
-    const plant = P.filter((p) => dates(p).length >= 2 && !usedBy(p))
-      .sort((a, b) => String(dates(b).at(-1)).localeCompare(String(dates(a).at(-1))))[0];
-    if (plant) {
-      let ds = dates(plant);
-      if (ds.length > 6) ds = [ds[0], ...ds.slice(-5)];
-      const shots = ds.map((d) => (plant.photos || []).find((x) => x.date === d && !x.noCover) || plant.photos.find((x) => x.date === d));
-      const href = `plant.html?id=${encodeURIComponent(plant.id)}`;
-      recName.innerHTML = `<a href="${href}"><span class="sci">${sci(plant.scientificName)}</span><small>${esc(plant.koreanName || "")}</small></a>`;
+    const plants = P.filter((p) => dates(p).length >= 2 && !usedBy(p))
+      .sort((a, b) => String(dates(b).at(-1)).localeCompare(String(dates(a).at(-1))))
+      .slice(0, 4);
+    if (plants.length) {
       const pad = (v) => String(v).padStart(2, "0");
-      stage.insertAdjacentHTML("afterbegin", shots.map((ph, i) => `
-        <a class="rec__slide${i ? "" : " is-on"}" href="${href}" tabindex="${i ? -1 : 0}" aria-hidden="${i ? "true" : "false"}">
-          <img src="${esc(ph.src)}" width="1400" height="1400" alt="${esc((plant.koreanName || plant.scientificName) + " " + fmt(ph.date) + " 사진")}" decoding="async">
+      const heads = [], html = [];
+      let n = 0;
+      plants.forEach((plant, pi) => {
+        let ds = dates(plant);
+        if (ds.length > 6) ds = [ds[0], ...ds.slice(-5)];
+        const shots = ds.map((d) => (plant.photos || []).find((x) => x.date === d && !x.noCover) || plant.photos.find((x) => x.date === d));
+        const href = `plant.html?id=${encodeURIComponent(plant.id)}`;
+        heads.push(`<a href="${href}"><span class="sci">${sci(plant.scientificName)}</span><small>${esc(plant.koreanName || "")}${plants.length > 1 ? ` <span class="rec__no">${pi + 1} / ${plants.length}</span>` : ""}</small></a>`);
+        shots.forEach((ph, i) => {
+          html.push(`
+        <a class="rec__slide${n ? "" : " is-on"}" data-p="${pi}" href="${href}" tabindex="${n ? -1 : 0}" aria-hidden="${n ? "true" : "false"}">
+          <img src="${esc(ph.src)}" width="1400" height="1400" alt="${esc((plant.koreanName || plant.scientificName) + " " + fmt(ph.date) + " 사진")}" decoding="async"${n ? ' loading="lazy"' : ""}>
           <span class="rec__meta"><span class="rec__count">${pad(i + 1)} / ${pad(shots.length)}</span><span class="rec__date">${esc(fmt(ph.date))}</span></span>
-        </a>`).join(""));
-      shots.forEach((ph) => used.add(ph.src));
+        </a>`);
+          used.add(ph.src); n++;
+        });
+      });
+      recName.innerHTML = heads[0];
+      stage.insertAdjacentHTML("afterbegin", html.join(""));
       const slides = [...stage.querySelectorAll(".rec__slide")], btn = stage.querySelector(".rec__pause");
-      let i = 0, timer = null, paused = matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false;
+      let i = 0, curP = 0, timer = null, paused = matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false;
       const show = (k) => {
         slides[i].classList.remove("is-on"); slides[i].setAttribute("aria-hidden", "true"); slides[i].tabIndex = -1;
         i = (k + slides.length) % slides.length;
         slides[i].classList.add("is-on"); slides[i].setAttribute("aria-hidden", "false"); slides[i].tabIndex = 0;
+        const p = Number(slides[i].dataset.p);
+        if (p !== curP) { curP = p; recName.innerHTML = heads[p]; }
       };
       const run = () => { clearInterval(timer); timer = null; if (!paused && !hover && slides.length > 1 && !document.hidden) timer = setInterval(() => show(i + 1), 2500); };
       const setBtn = () => { btn.setAttribute("aria-pressed", String(paused)); btn.setAttribute("aria-label", paused ? "자동 넘김 다시 시작" : "자동 넘김 멈추기"); btn.classList.toggle("is-paused", paused); };

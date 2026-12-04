@@ -165,14 +165,16 @@
     const on = (keys) => (keys.includes(page) ? "on" : "");
     $("#header").innerHTML = `
       <header class="site-header"><div class="wrap">
-        <a class="brand" href="index.html" aria-label="Time Archive 홈"><img src="assets/img/logo-trim.png?v=10" alt="Time Archive"></a>
+        <a class="brand" href="index.html" aria-label="Time Archive 홈"><img class="logo-light" src="assets/img/logo-trim.png?v=10" alt="Time Archive"><img class="logo-dark" src="assets/img/logo-trim-dark.png?v=11" alt="Time Archive"></a>
         <nav class="nav">
           <a class="${on(["home"])}" href="index.html">Home</a>
           <a class="${on(["plants", "plant"])}" href="plants.html">식물<span class="l"> 아카이브</span></a>
           <a class="${on(["vivariums", "vivarium"])}" href="vivariums.html">비바리움<span class="l"> 아카이브</span></a>
           <a class="${on(["animals", "animal"])}" href="animals.html">생물<span class="l"> 아카이브</span></a>
         </nav>
+        <span class="nav-theme" data-theme-slot></span>
       </div></header>`;
+    if (window.taThemeMount) window.taThemeMount();
     $("#footer").innerHTML = `
       <footer class="site-footer"><div class="wrap">
         <b><span>Time</span> Archive</b>

@@ -1,0 +1,56 @@
+/* Time Archive — 다크 테마 (2026-12-04, 어두운 사진 톤에 맞춤). 모든 페이지에서 마지막에 불러옴. html[data-theme="dark"]일 때만 적용 (theme.js로 전환) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* 예전 페이지(style.css) 토큰 */
+  --white: #0c0d0b;      /* 바탕 */
+  --black: #e8e5dd;      /* 글자 */
+  --gray-1: #151714;     /* 면 */
+  --gray-2: #2a2d27;     /* 선 */
+  --gray-3: #8f8d85;     /* 보조 글자 */
+  --gray-4: #b8b5ac;
+  --green: #8fb653;      /* 어두운 바탕용 밝은 녹색 */
+  --green-soft: #1a2213;
+  /* 홈(kit) 토큰 */
+  --p-bg: #0c0d0b; --p-surface: #151714; --p-ink: #e8e5dd; --p-muted: #9b998f;
+  --p-accent: #8fb653; --p-accent-ink: #0c0d0b; --p-action: #8fb653; --p-action-ink: #0c0d0b;
+  --p-inv-bg: #050605; --p-inv-surface: #10110f; --p-inv-ink: #e8e5dd; --p-inv-muted: #8f8d85;
+  --p-inv-accent: #8fb653; --p-inv-accent-ink: #0c0d0b; --p-inv-action: #8fb653; --p-inv-action-ink: #0c0d0b;
+}
+html[data-theme="dark"], html[data-theme="dark"] body { background: #0c0d0b; color: #e8e5dd; }
+html[data-theme="dark"] ::selection { background: #8fb653; color: #0c0d0b; }
+
+/* ---- 예전 페이지: 흰색으로 박혀 있던 곳 ---- */
+html[data-theme="dark"] .site-header, html[data-theme="dark"] #header .site-header { background: rgba(12,13,11,.9) !important; }
+html[data-theme="dark"] .toolbar { background: rgba(12,13,11,.94) !important; box-shadow: 0 6px 16px rgba(0,0,0,.4) !important; }
+html[data-theme="dark"] .site-footer { background: #050605; color: #e8e5dd; border-top: 1px solid #1f221d; }
+html[data-theme="dark"] .site-footer small { color: #8f8d85; }
+html[data-theme="dark"] .site-footer b span { color: #8fb653; }
+html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .btn.fill:hover { background: #e8e5dd; border-color: #e8e5dd; color: #0c0d0b; }
+html[data-theme="dark"] .lb { background: rgba(0,0,0,.96); }
+html[data-theme="dark"] .lb p, html[data-theme="dark"] .lb button { color: #e8e5dd; }
+html[data-theme="dark"] .lb button:hover { color: #8fb653; }
+html[data-theme="dark"] #map { background: #151714; }
+/* 지도: 밝은 지도 타일을 어둡게 뒤집음 (색상 회전으로 바다·땅 색 유지) */
+html[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.6); }
+html[data-theme="dark"] .leaflet-container { background: #151714; }
+html[data-theme="dark"] .leaflet-control-attribution { background: rgba(12,13,11,.8) !important; color: #8f8d85 !important; }
+html[data-theme="dark"] .leaflet-control-attribution a { color: #b8b5ac !important; }
+html[data-theme="dark"] .leaflet-bar a { background: #151714 !important; color: #e8e5dd !important; border-color: #2a2d27 !important; }
+html[data-theme="dark"] .tl-grid .card-img.flower { background: #050605; }
+
+/* ---- 홈 ---- */
+html[data-theme="dark"] #vivarium.ground-brand { --bg: #18220f; --surface: #22301a; --ink: #e8e5dd; --muted: #b3b8a6; --action: #e8e5dd; --action-ink: #18220f; --p-accent: #8fb653; background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .swipe-btn:disabled { opacity: .25; }
+
+
+/* ---- 테마 전환 버튼 · 로고 ---- */
+.theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; opacity: .75; flex: none; }
+.theme-btn:hover { opacity: 1; }
+.theme-btn svg { width: 16px; height: 16px; }
+.theme-btn .i-sun { display: none; }
+html[data-theme="dark"] .theme-btn .i-sun { display: block; }
+html[data-theme="dark"] .theme-btn .i-moon { display: none; }
+img.logo-dark { display: none; }
+html[data-theme="dark"] img.logo-dark { display: block; }
+html[data-theme="dark"] img.logo-light { display: none; }
