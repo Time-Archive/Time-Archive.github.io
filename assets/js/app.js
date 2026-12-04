@@ -153,10 +153,29 @@
     it.sold
       ? `<div class="buy sold"><span class="btn is-sold" aria-disabled="true">판매 완료</span><a class="more" href="${STORE}" target="_blank" rel="noopener">스토어 둘러보기 →</a></div>`
       : it.buy && isOut(it)
-      ? `<div class="buy out"><span class="out-row">${priceOf(it) ? won(priceOf(it)) : ""}<b class="out-tag">품절</b></span><a class="btn fill" href="${STORE}" target="_blank" rel="noopener">스토어 둘러보기 →</a><a class="more" href="${esc(it.buy)}" target="_blank" rel="noopener">상품 페이지 보기</a><p class="out-note">지금은 품절이에요. 스토어에서 판매 중인 다른 식물을 둘러보세요.</p></div>`
+      ? `<div class="buy out"><span class="out-row">${priceOf(it) ? won(priceOf(it)) : ""}<b class="out-tag">품절</b></span>${notifyBtn(it)}<a class="more" href="${esc(it.buy)}" target="_blank" rel="noopener">상품 페이지 보기</a><a class="more" href="${STORE}" target="_blank" rel="noopener">스토어 둘러보기</a><p class="out-note">지금은 품절이에요. 입고 알림을 신청하시면 다시 들어올 때 연락드려요.</p></div>`
       : `<div class="buy">${it.buy
       ? `${priceOf(it) ? won(priceOf(it)) : ""}<a class="btn fill" href="${esc(it.buy)}" target="_blank" rel="noopener">구매하기 →</a>`
-      : `<a class="btn soon" href="${STORE}" target="_blank" rel="noopener">판매 예정 →</a>`}</div>`;
+      : `<span class="btn soon is-sold" aria-disabled="true">판매 예정</span>${notifyBtn(it)}`}</div>`;
+  // 입고 알림 신청: 식물 이름을 복사하고 네이버 톡톡(또는 카카오 오픈채팅)으로 남기게 안내 (사이트에 서버가 없어 메시지로 받음)
+  function notifyBtn(it) {
+    const name = `${it.koreanName || ""} ${it.scientificName || ""}`.trim();
+    return `<button class="btn fill notify-btn" type="button" data-notify="${esc(name)}">입고 알림 신청</button>`;
+  }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("[data-notify]");
+    if (!b) return;
+    const name = b.dataset.notify, B = window.TA_BIZ || {}, Lk = B.links || {};
+    const msg = `[입고 알림 신청] ${name}`;
+    try { await navigator.clipboard.writeText(msg); } catch (err) {}
+    let dlg = document.getElementById("notify-dlg");
+    if (!dlg) { dlg = document.createElement("dialog"); dlg.id = "notify-dlg"; dlg.className = "notify-dlg"; document.body.appendChild(dlg); }
+    dlg.innerHTML = `<form method="dialog"><h3>입고 알림 신청</h3>
+      <p>아래 문구를 톡톡으로 보내 주시면, 이 식물이 다시 들어올 때 가장 먼저 연락드려요.</p>
+      <p class="msg">${esc(msg)}</p><p class="hint">문구는 복사해 두었어요. 대화창에 붙여 넣기만 하시면 됩니다.</p>
+      <div class="row">${Lk.talk ? `<a class="btn fill" href="${Lk.talk}" target="_blank" rel="noopener">네이버 톡톡으로 보내기</a>` : ""}${Lk.kakao ? `<a class="btn" href="${Lk.kakao}" target="_blank" rel="noopener">카카오 오픈채팅</a>` : ""}<button class="btn" value="close">닫기</button></div></form>`;
+    dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+  });
 
   const empty = (msg) => `<div class="empty">${esc(msg)}</div>`;
 

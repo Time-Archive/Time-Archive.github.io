@@ -253,3 +253,18 @@ details.fold > summary::-webkit-details-marker { display: none; }
 @media (max-width: 900px) { .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 520px) { .ct-grid { grid-template-columns: 1fr; } }
 .visit-info .oh { display: block; } .visit-info .oh b { display: inline-block; min-width: 92px; font-weight: 600; }
 @media (min-width: 1101px) { .ct-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- 입고 알림 신청 (2026-12-04) ---------- */
+.buy .notify-btn { cursor: pointer; }
+.buy .btn.soon.is-sold { opacity: .55; cursor: default; }
+.buy.out .more + .more { margin-left: 4px; }
+.notify-dlg { border: 1px solid var(--gray-2); border-radius: 16px; padding: 0; max-width: min(440px, 92vw); background: var(--white); color: var(--black); }
+.notify-dlg::backdrop { background: rgba(0,0,0,.55); }
+.notify-dlg form { padding: 24px; }
+.notify-dlg h3 { margin: 0 0 8px; font-size: 20px; }
+.notify-dlg p { margin: 0 0 10px; font-size: 14.5px; color: var(--gray-4); }
+.notify-dlg .msg { padding: 12px 14px; border-radius: 10px; background: var(--gray-1); color: var(--black); font-weight: 700; }
+.notify-dlg .hint { font-size: 12.5px; color: var(--gray-3); }
+.notify-dlg .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.notify-dlg .row .btn { cursor: pointer; background: none; }
+.notify-dlg .row .btn.fill { background: var(--green); }
