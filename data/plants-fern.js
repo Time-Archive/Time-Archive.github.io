@@ -819,6 +819,8 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     notes: "",
     sources: [{"title": "POWO — Huperzia (속)", "url": "https://powo.science.kew.org/results?q=Huperzia", "note": "속 정보"}],
     addedAt: "2026-12-04",
+    buy: "https://smartstore.naver.com/plantimalxkai/products/13931988313",
+    price: 20000,
     photos: [{"src": "images/plants/lycopodium-sp/2026-12-04-01.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/lycopodium-sp/2026-12-04-02.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/lycopodium-sp/2026-12-04-03.jpg", "date": "2026-12-04", "caption": ""}, {"src": "images/plants/lycopodium-sp/2026-12-04-04.jpg", "date": "2026-12-04", "caption": ""}],
     flowers: [],
   },
