@@ -282,3 +282,7 @@ details.fold > summary::-webkit-details-marker { display: none; }
 .policy li { margin: 4px 0; }
 .policy a { text-decoration: underline; text-underline-offset: 3px; }
 .biz-copy .biz-privacy { margin-left: 10px; font-weight: 600; }
+
+/* 스마트스토어 쿠폰 안내 (v121) */
+.buy .coupon-note { width: 100%; margin: 4px 0 0; font-size: 14px; color: var(--gray-4); }
+.buy .coupon-note b { color: inherit; font-weight: 600; }

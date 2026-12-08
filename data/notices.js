@@ -5,6 +5,7 @@
    형식: { start: "YYYY-MM-DD", end: "YYYY-MM-DD"(여러 날일 때), type: "event" | "notice" | "closed",
           title: "제목", place: "장소", link: "주소(선택)", note: "한 줄 설명(선택)" } */
 window.TA_NOTICES = [
+  { start: "2026-12-08", type: "notice", title: "스마트스토어 할인 쿠폰", note: "스토어 알림받기 10% · 첫 구매 10% 할인 쿠폰 (각각 최대 2,000원)", link: "https://smartstore.naver.com/plantimalxkai" },
   { start: "2026-12-12", end: "2026-12-13", type: "event", title: "공룡 파충류 박람회", place: "인천 송도 컨벤시아" },
   { start: "2026-12-19", type: "event", title: "풀판다 in 역삼", place: "역삼 타우너스 에스프레소 바" },
   { start: "2026-12-25", end: "2026-12-26", type: "event", title: "나없쇼 9회", place: "수원 나만없어 도마뱀" },

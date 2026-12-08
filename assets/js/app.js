@@ -161,6 +161,8 @@
     }
     return { sold: st.s <= 0 || (st.st && st.st !== "SALE"), price: st.p, url: sp.buy || it.buy };
   };
+  // 스마트스토어 쿠폰 안내 (KAI 12/8: 알림받기 10%·첫 구매 10%, 각각 최대 2,000원) — 쿠폰이 바뀌면 이 줄만 고치기
+  const COUPON = `<p class="out-note coupon-note">스토어 <b>알림받기</b> 하면 10%, <b>첫 구매</b>도 10% 할인 쿠폰 (각각 최대 2,000원)</p>`;
   const won = (n) => `<span class="price">${Number(n).toLocaleString("ko-KR")}<small>원</small></span>`;
   // sold(판매일)가 있으면 "판매 완료" — 누를 수 없는 버튼 + 스토어 둘러보기 링크
   // 스토어 재고가 0이면 "품절" — 스토어 둘러보기(주 버튼) + 상품 페이지 링크
@@ -170,7 +172,7 @@
       : it.buy && isOut(it)
       ? `<div class="buy out"><span class="out-row">${priceOf(it) ? won(priceOf(it)) : ""}<b class="out-tag">품절</b></span><a class="btn fill" href="${STORE}" target="_blank" rel="noopener">스토어 둘러보기 →</a><a class="more" href="${esc(it.buy)}" target="_blank" rel="noopener">상품 페이지 보기</a><p class="out-note">지금은 품절이에요. 스토어에서 판매 중인 다른 식물을 둘러보세요.</p></div>`
       : `<div class="buy">${it.buy
-      ? `${priceOf(it) ? won(priceOf(it)) : ""}<a class="btn fill" href="${esc(it.buy)}" target="_blank" rel="noopener">구매하기 →</a>`
+      ? `${priceOf(it) ? won(priceOf(it)) : ""}<a class="btn fill" href="${esc(it.buy)}" target="_blank" rel="noopener">구매하기 →</a>${COUPON}`
       : `<a class="btn soon" href="${STORE}" target="_blank" rel="noopener">판매 예정 →</a>`}</div>`;
 
   const empty = (msg) => `<div class="empty">${esc(msg)}</div>`;
