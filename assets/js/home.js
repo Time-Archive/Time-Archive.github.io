@@ -47,11 +47,11 @@
     if (list.length) {
       rows.innerHTML = list.map((p, i) => `
         <li data-slide="${i}">
-          <a class="rows__name" href="plant.html?id=${encodeURIComponent(p.id)}"><span class="sci">${sci(p.scientificName)}</span><small>${esc(p.koreanName || "")}</small></a>
+          <a class="rows__name" href="plant/${encodeURIComponent(p.id)}.html"><span class="sci">${sci(p.scientificName)}</span><small>${esc(p.koreanName || "")}</small></a>
           <span class="rows__value">${esc(value(p))}</span>
         </li>`).join("");
       pics.innerHTML = list.map((p, i) =>
-        `<li class="gal__slide"><a href="plant.html?id=${encodeURIComponent(p.id)}" tabindex="-1"><img src="${esc(cover(p).src)}" width="1400" height="1400" alt="${esc((p.koreanName || p.scientificName) + " 입고 사진")}" decoding="async"></a></li>`).join("");
+        `<li class="gal__slide"><a href="plant/${encodeURIComponent(p.id)}.html" tabindex="-1"><img src="${esc(cover(p).src)}" width="1400" height="1400" alt="${esc((p.koreanName || p.scientificName) + " 입고 사진")}" decoding="async"></a></li>`).join("");
       list.forEach((p) => used.add(cover(p).src));
     }
   }
@@ -73,7 +73,7 @@
         let ds = dates(plant);
         if (ds.length > 6) ds = [ds[0], ...ds.slice(-5)];
         const shots = ds.map((d) => (plant.photos || []).find((x) => x.date === d && !x.noCover) || plant.photos.find((x) => x.date === d));
-        const href = `plant.html?id=${encodeURIComponent(plant.id)}`;
+        const href = `plant/${encodeURIComponent(plant.id)}.html`;
         heads.push(`<a href="${href}"><span class="sci">${sci(plant.scientificName)}</span><small>${esc(plant.koreanName || "")}${plants.length > 1 ? ` <span class="rec__no">${pi + 1} / ${plants.length}</span>` : ""}</small></a>`);
         shots.forEach((ph, i) => {
           html.push(`

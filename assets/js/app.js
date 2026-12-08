@@ -58,7 +58,10 @@
   /* ---------- helpers ---------- */
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const param = (k) => new URLSearchParams(location.search).get(k);
+  const param = (k) => (k === "id" && document.body.dataset.id) ? document.body.dataset.id : new URLSearchParams(location.search).get(k);
+  // 식물 상세는 정적 페이지(plant/<id>.html, tools/build-plants.js로 생성)로 연결. plant.html?id= 주소(라벨 QR)도 계속 작동
+  const plantHref = (id) => `plant/${encodeURIComponent(id)}.html`;
+  const detailHref = (K, id) => K.detail === "plant.html" ? plantHref(id) : `${K.detail}?id=${encodeURIComponent(id)}`;
   const fmtDate = (d) => (d ? String(d).slice(0, 10).replace(/-/g, ".") : "");
   const photosOf = (it) => [...(it.photos || [])].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   // 메인 사진 = 가장 최근 업로드 (noCover: true 인 사진 — 떡잎·실생 기록 등 — 은 대표 사진에서 제외)
@@ -115,7 +118,7 @@
   };
 
   const itemCard = (K) => (p) => `
-    <a class="card" href="${K.detail}?id=${encodeURIComponent(p.id)}">
+    <a class="card" href="${detailHref(K, p.id)}">
       <div class="card-img">${p.sample ? '<span class="badge">SAMPLE</span>' : ""}${imgOrPh(p, p.scientificName)}</div>
       <div class="card-body">
         <h3 class="sci">${sci(p.scientificName)}</h3>
@@ -439,10 +442,16 @@
     const p = K.items.find((x) => x.id === param("id"));
     if (!p) { app.innerHTML = `<div class="wrap" style="padding:80px 0">${empty(`${K.noun}을 찾을 수 없습니다.`)}<p style="text-align:center"><a class="more" href="${K.list}">${K.title}로</a></p></div>`; return; }
     document.title = `${p.koreanName} ${p.scientificName} — 플랜티멀X카이`;
+    if (isPlant && !document.body.dataset.id && !document.querySelector('link[rel="canonical"]')) { // plant.html?id= 로 들어온 경우 정적 페이지를 대표 주소로
+      const cl = document.createElement("link"); cl.rel = "canonical"; cl.href = `https://time-archive.github.io/${plantHref(p.id)}`; document.head.appendChild(cl);
+    }
     { // 검색 결과 설명문 (구글은 렌더링된 내용을 읽음)
       const md = document.querySelector('meta[name="description"]');
-      const bits = [p.koreanName, p.scientificName, p.family, p.locality ? `산지 ${p.locality}` : p.nativeRange && `자생지 ${p.nativeRange}`].filter(Boolean);
-      if (md) md.setAttribute("content", `${bits.join(" · ")}. 날짜별 사진 기록과 구매 정보 — 플랜티멀X카이`);
+      // 정적 페이지(tools/build-plants.js)와 같은 규칙 — 80자 이내
+      const nm = p.koreanName || p.scientificName, place = p.locality ? `산지 ${p.locality}` : p.nativeRange ? `자생지 ${p.nativeRange}` : "";
+      const tail = ". 날짜별 사진 기록과 구매 정보 — 플랜티멀X카이", h0 = `${nm}(${p.scientificName})`;
+      const d = [[h0, p.family, place], [h0, place], [h0]].map((x) => x.filter(Boolean).join(" · ") + tail).find((x) => x.length <= 80) || h0.slice(0, 80);
+      if (md) md.setAttribute("content", d);
     }
     const c = catOf(p.category, K);
     const photos = photosOf(p);
@@ -680,7 +689,7 @@
     const label = (it) => it.type === "plants"
       ? [it.nu.length && `신규 식물 입고 ${it.nu.length}종`, it.up.length && `식물 업데이트 ${it.up.length}종`].filter(Boolean)
       : [`${it.title}`];
-    const plantLinks = (list) => list.map((p) => `<a href="plant.html?id=${encodeURIComponent(p.id)}">${esc(p.koreanName || p.scientificName)}</a>`).join("");
+    const plantLinks = (list) => list.map((p) => `<a href="${plantHref(p.id)}">${esc(p.koreanName || p.scientificName)}</a>`).join("");
     app.innerHTML = `
       <section class="page-head"><div class="wrap">
         <span class="eyebrow">Notice</span><h1>공지사항</h1>
