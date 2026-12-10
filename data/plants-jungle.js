@@ -2883,7 +2883,7 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     id: "bds",
     scientificName: "Bucephalandra sp. 'Dark Saw'",
     author: "",
-    koreanName: "부케팔란드라 sp. '다크 쏘'",
+    koreanName: "부케팔란드라 sp. '다크 사우'",
     category: "jungle",
     family: "Araceae",
     group: "Family Araceae",
