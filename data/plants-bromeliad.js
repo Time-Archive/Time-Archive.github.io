@@ -51,7 +51,7 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     addedAt: "2026-11-22",
     buy: "https://smartstore.naver.com/plantimalxkai/products/13891694475",
     price: 25000,
-    photos: [{"src": "images/plants/neoregelia-caviar/2026-11-22-01.jpg", "date": "2026-11-22", "caption": ""}, {"src": "images/plants/neoregelia-caviar/2026-11-22-02.jpg", "date": "2026-11-22", "caption": ""}],
+    photos: [{"src": "images/plants/neoregelia-caviar/2026-11-22-01.jpg", "date": "2026-11-22", "caption": ""}, {"src": "images/plants/neoregelia-caviar/2026-11-22-02.jpg", "date": "2026-11-22", "caption": ""}, {"src": "images/plants/neoregelia-caviar/2026-12-11-01.jpg", "date": "2026-12-11", "caption": ""}],
     flowers: [],
   },
   {
