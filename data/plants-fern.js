@@ -836,7 +836,7 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     origin: [],
     tdwg: [],
     nativeRange: "",
-    locality: "",
+    locality: "Malaysia",
     localityTdwg: [],
     habitat: "",
     elevation: "",
