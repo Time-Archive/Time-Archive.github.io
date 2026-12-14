@@ -845,6 +845,8 @@ window.TA_PLANTS = (window.TA_PLANTS || []).concat([
     notes: "",
     sources: [{"title": "POWO — Selliguea (속)", "url": "https://powo.science.kew.org/results?q=Selliguea", "note": "속 정보"}],
     addedAt: "2026-12-11",
+    buy: "https://smartstore.naver.com/plantimalxkai/products/13951196665",
+    price: 150000,
     photos: [{"src": "images/plants/selliguea-sp/2026-12-11-01.jpg", "date": "2026-12-11", "caption": ""}, {"src": "images/plants/selliguea-sp/2026-12-11-02.jpg", "date": "2026-12-11", "caption": ""}, {"src": "images/plants/selliguea-sp/2026-12-11-03.jpg", "date": "2026-12-11", "caption": ""}, {"src": "images/plants/selliguea-sp/2026-12-11-04.jpg", "date": "2026-12-11", "caption": ""}],
     flowers: [],
   },
