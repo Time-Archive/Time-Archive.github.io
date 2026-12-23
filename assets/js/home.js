@@ -78,7 +78,8 @@
         shots.forEach((ph, i) => {
           html.push(`
         <a class="rec__slide${n ? "" : " is-on"}" data-p="${pi}" href="${href}" tabindex="${n ? -1 : 0}" aria-hidden="${n ? "true" : "false"}">
-          <img src="${esc(ph.src)}" width="1400" height="1400" alt="${esc((plant.koreanName || plant.scientificName) + " " + fmt(ph.date) + " 사진")}" decoding="async"${n ? ' loading="lazy"' : ""}>
+          <img class="rec__bg" src="${esc(ph.src)}" alt="" aria-hidden="true" decoding="async"${n ? ' loading="lazy"' : ""}>
+          <img class="rec__ph" src="${esc(ph.src)}" width="1400" height="1400" alt="${esc((plant.koreanName || plant.scientificName) + " " + fmt(ph.date) + " 사진")}" decoding="async"${n ? ' loading="lazy"' : ""}>
           <span class="rec__meta"><span class="rec__count">${pad(i + 1)} / ${pad(shots.length)}</span><span class="rec__date">${esc(fmt(ph.date))}</span></span>
         </a>`);
           used.add(ph.src); n++;

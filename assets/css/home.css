@@ -34,11 +34,13 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .rec__name a { display: grid; gap: 4px; color: inherit; }
 .rec__name .sci { font-size: var(--t-h2, 48px); line-height: 1.05; }
 #record .rec__name small { font-size: 18px; color: var(--muted); letter-spacing: 0; font-family: var(--font-text); }
-.rec__stage { position: relative; aspect-ratio: 16 / 6.6; border-radius: var(--r-lg); overflow: clip; background: var(--surface); margin-top: var(--s-6); }
+.rec__stage { position: relative; aspect-ratio: 16 / 8; border-radius: var(--r-lg); overflow: clip; background: #0d0f0c; margin-top: var(--s-6); }
 .rec__slide { position: absolute; inset: 0; display: block; opacity: 0; visibility: hidden; transition: opacity 900ms var(--ease), visibility 0s 900ms; }
 .rec__slide.is-on { opacity: 1; visibility: visible; transition: opacity 900ms var(--ease); }
-.rec__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 3200ms linear; }
-.rec__slide.is-on img { transform: scale(1); }
+/* 사진은 정사각형이라 잘리지 않게 통째로(contain), 남는 자리는 같은 사진을 흐리게 깔아 채움 (KAI 12/23) */
+.rec__slide .rec__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(32px) saturate(1.1) brightness(.5); transform: scale(1.2); }
+.rec__slide .rec__ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(1.03); transition: transform 3200ms linear; }
+.rec__slide.is-on .rec__ph { transform: scale(1); }
 .rec__meta { position: absolute; left: var(--s-6); bottom: var(--s-6); display: grid; gap: 6px; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 18px rgb(0 0 0 / .45); }
 .rec__count { font-size: var(--t-small); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .rec__date { font-size: 32px; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1; }
@@ -47,9 +49,9 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .rec__pause svg { width: 14px; height: 14px; }
 .rec__pause .i-play, .rec__pause.is-paused .i-pause { display: none; }
 .rec__pause.is-paused .i-play { display: inline; }
-@media (prefers-reduced-motion: reduce) { .rec__slide, .rec__slide img { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rec__slide, .rec__slide .rec__ph { transition: none; transform: none; } }
 @media (max-width: 1023px) { .rec__stage { aspect-ratio: 4 / 3; } }
-@media (max-width: 639px) { .rec__name .sci { font-size: 30px; } .rec__stage { aspect-ratio: 4 / 5; } .rec__meta { left: var(--s-4); bottom: var(--s-4); } .rec__date { font-size: 24px; } .rec__pause { right: var(--s-3); bottom: var(--s-3); } }
+@media (max-width: 639px) { .rec__name .sci { font-size: 30px; } .rec__stage { aspect-ratio: 1 / 1; } .rec__meta { left: var(--s-4); bottom: var(--s-4); } .rec__date { font-size: 24px; } .rec__pause { right: var(--s-3); bottom: var(--s-3); } }
 
 /* 신규 입고: 목록 + 넘겨 보는 정사각 사진 */
 .gal { display: grid; gap: var(--s-4); }
