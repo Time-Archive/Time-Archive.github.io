@@ -49,6 +49,7 @@ window.TA_VIVARIUMS = [
   {
     id: "202045-003",
     name: "202045-003",
+    sold: "2026-12-27",
     no: "003",
     type: "",
     size: "20 × 20 × 45 cm",
