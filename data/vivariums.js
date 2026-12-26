@@ -115,13 +115,15 @@ window.TA_VIVARIUMS = [
     lighting: "",
     environment: "",
     inhabitants: [],
-    plants: ["pl", "ncl"], // data/plants.js 의 식물 id 를 넣으면 상세 페이지끼리 연결됩니다
+    plants: ["pl", "ncl", "hnsv"], // data/plants.js 의 식물 id 를 넣으면 상세 페이지끼리 연결됩니다
     tags: [],
     description: "",
     addedAt: "2026-11-21",
     photos: [
       { src: "images/vivariums/202030-001/2026-11-21-front.jpg", date: "2026-11-21", caption: "정면" },
       { src: "images/vivariums/202030-001/2026-11-21-close.jpg", date: "2026-11-21", caption: "근접" },
+      { src: "images/vivariums/202030-001/2026-12-26-front.jpg", date: "2026-12-26", caption: "정면" },
+      { src: "images/vivariums/202030-001/2026-12-26-side.jpg", date: "2026-12-26", caption: "측면" },
     ],
   },
   {
