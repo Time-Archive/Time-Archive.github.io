@@ -32,7 +32,7 @@ window.TA_VIVARIUMS = [
     lighting: "",
     environment: "",
     inhabitants: [],
-    plants: ["hm", "pl", "lt", "pos"], // data/plants.js 의 식물 id 를 넣으면 상세 페이지끼리 연결됩니다
+    plants: ["hm", "pl", "lt", "pos", "hnsv"], // data/plants.js 의 식물 id 를 넣으면 상세 페이지끼리 연결됩니다
     tags: [],
     description: "",
     addedAt: "2026-11-18",
@@ -40,6 +40,10 @@ window.TA_VIVARIUMS = [
       { src: "images/vivariums/202045-002/2026-11-17-front.jpg", date: "2026-11-17", caption: "정면" },
       { src: "images/vivariums/202045-002/2026-11-17-side-1.jpg", date: "2026-11-17", caption: "측면 1" },
       { src: "images/vivariums/202045-002/2026-11-17-side-2.jpg", date: "2026-11-17", caption: "측면 2" },
+      { src: "images/vivariums/202045-002/2026-12-26-front.jpg", date: "2026-12-26", caption: "정면" },
+      { src: "images/vivariums/202045-002/2026-12-26-detail-1.jpg", date: "2026-12-26", caption: "디테일 1" },
+      { src: "images/vivariums/202045-002/2026-12-26-detail-2.jpg", date: "2026-12-26", caption: "디테일 2" },
+      { src: "images/vivariums/202045-002/2026-12-26-detail-3.jpg", date: "2026-12-26", caption: "디테일 3" },
     ],
   },
   {
