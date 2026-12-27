@@ -10,6 +10,10 @@ window.TA_NOTICES = [
   { start: "2026-12-12", end: "2026-12-13", type: "event", title: "공룡 파충류 박람회", place: "인천 송도 컨벤시아", link: "https://www.instagram.com/p/Dgq-ZqYn7x6/" },
   { start: "2026-12-19", type: "event", title: "풀판다 in 역삼", place: "역삼 타우너스 에스프레소 바" },
   { start: "2026-12-25", end: "2026-12-26", type: "event", title: "나없쇼 9회", place: "수원 나만없어 도마뱀" },
+  { start: "2027-01-09", end: "2027-01-10", type: "event", title: "공룡 파충류 박람회", place: "수원컨벤션센터" },
+  { start: "2027-01-30", end: "2027-01-31", type: "event", title: "라스트페어", place: "서울 모나코" },
+  { start: "2027-02-13", end: "2027-02-14", type: "event", title: "렙타일 써밋", place: "스페이스쉐어 삼성역" },
+  { start: "2027-02-27", end: "2027-02-28", type: "event", title: "파충류동반자 in 대전", place: "대전컨벤션센터 (DCC)" },
 ];
 /* 사업자 정보 · 연락처 (푸터, Contact 페이지 공통) */
 window.TA_BIZ = {
