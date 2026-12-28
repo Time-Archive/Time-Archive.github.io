@@ -96,7 +96,7 @@ window.TA_VIVARIUMS = [
     lighting: "",
     environment: "",
     inhabitants: [],
-    plants: ["pl", "drf", "pyp", "lt", "dl", "pos", "pc", "anb"], // data/plants.js 의 식물 id 를 넣으면 상세 페이지끼리 연결됩니다
+    plants: ["pl", "drf", "pyp", "lt", "dl", "pos", "pc", "ancn"], // data/plants.js 의 식물 id 를 넣으면 상세 페이지끼리 연결됩니다
     tags: [],
     description: "",
     addedAt: "2026-11-18",
