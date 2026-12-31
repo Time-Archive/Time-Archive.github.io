@@ -1,5 +1,6 @@
 /* 생물 데이터 — 생물(동물) 1종 = 항목 1개. 사진은 images/animals/<폴더>/ 에 넣고 photos 에 추가합니다.
-   형식은 식물 데이터와 같습니다. category: "amphibian"(Amphibians · 양서류)
+   형식은 식물 데이터와 같습니다. category: "amphibian"(Amphibians · 양서류) / "isopod"(Isopods · 등각류)
+   facts = 상세 정보에 추가로 보일 줄 [{k, v}], mapSrc = 지도 출처(없으면 기본값)
    group = Family(과), genus = Genus(속), origin = Native 태그, tdwg = 지도용 WGSRPD Level 3 코드,
    author = 명명자, 연도 (동물 명명 규약 표기), tags·aliases = 태그 / 검색용 다른 이름 */
 window.TA_ANIMALS = [
@@ -98,5 +99,43 @@ window.TA_ANIMALS = [
     sources: [{"title": "AmphibiaWeb — Phyllobates terribilis", "url": "https://amphibiaweb.org/cgi/amphib_query?where-genus=Phyllobates&where-species=terribilis", "note": "분포 · 생태"}],
     addedAt: "2026-11-22",
     photos: [{"src": "images/animals/phyllobates-terribilis-mint/2026-11-22-01.jpg", "date": "2026-11-22", "caption": ""}, {"src": "images/animals/phyllobates-terribilis-mint/2026-11-22-02.jpg", "date": "2026-11-22", "caption": ""}],
+  },
+  {
+    id: "pss",
+    scientificName: "Pseudarmadillo spinosus",
+    author: "Armas & Juarrero de Varona, 1999",
+    koreanName: "슈다르마딜로 스피노수스",
+    category: "isopod",
+    family: "Delatorreiidae",
+    group: "Family Delatorreiidae",
+    genus: "Genus Pseudarmadillo",
+    origin: ["Cuba"],
+    tdwg: ["CUB"],
+    nativeRange: "N.-central Cuba (Cayos de Piedra, Sancti Spíritus)",
+    locality: "",
+    localityTdwg: [],
+    habitat: "작은 섬의 원시림에 덮인 석회암 바위에서만 삶",
+    elevation: "해발 25 m (처음 발견된 곳 기준)",
+    collector: "",
+    facts: [
+      { k: "크기", v: "성체 약 1 cm, 크게는 2 cm까지로 소개됨" },
+      { k: "습성", v: "무리 지어 지내고 주로 밤에 활동하는 것으로 보임" },
+      { k: "사육 온도", v: "20–28 °C" },
+      { k: "사육 습도", v: "중간. 촉촉한 쪽과 마른 쪽을 나누고 환기 유지" },
+      { k: "은신처 · 먹이", v: "코르크 껍질 아래에 붙어 지냄. 낙엽, 썩은 나무, 지의류, 칼슘" },
+      { k: "번식", v: "느린 편, 한 번에 낳는 수가 적음" },
+    ],
+    mapSrc: "Source: Rodríguez-Cabrera & Armas (2016) / WGSRPD Level 3",
+    tags: ["이소포드"],
+    aliases: ["Cuban Spiky", "Cuban Spiky Isopod", "쿠반 스파이키", "등각류", "쥐며느리", "공벌레", "슈다마딜로", "Delatorreidae", "Pseudarmadillidae"],
+    notes: "등에 가시가 줄지어 난 쿠바 고유종입니다. 1999년 카요 카과네스섬의 '해적 동굴' 함몰지에서 나온 개체로 신종 발표되었습니다. 2016년 연구에서는 사는 곳이 매우 좁고 환경 조건이 까다로워 '위급(CR)' 등급에 해당한다고 평가했습니다. 해외에서는 'Cuban Spiky'라는 이름으로 유통됩니다. 사육 정보는 해외 브리더의 안내를 정리한 것입니다.",
+    sources: [
+      {"title": "Rodríguez-Cabrera & Armas (2016), Poeyana 503: 41–47", "url": "https://repositorioslatinoamericanos.uchile.cl/handle/2250/2912258", "note": "분포 · 생태 · 보전"},
+      {"title": "WoRMS Isopoda — Pseudarmadillo spinosus", "url": "https://www.marinespecies.org/isopoda/aphia.php?p=taxdetails&id=262726", "note": "학명 · 분류"},
+      {"title": "Richard's Inverts — Pseudarmadillo spinosus", "url": "https://richardsinverts-store.com/products/pseudarmadillo-spinosus", "note": "사육 온도 · 습도"},
+      {"title": "Creature Cache — Cuban Spiky Isopods", "url": "https://www.creaturecache.com/products/cuban-spiky-isopods-pseudarmadillo-spinosus", "note": "크기 · 습성 · 먹이 · 번식"},
+    ],
+    addedAt: "2026-12-31",
+    photos: [{"src": "images/animals/pseudarmadillo-spinosus/2026-12-31-01.jpg", "date": "2026-12-31", "caption": ""}, {"src": "images/animals/pseudarmadillo-spinosus/2026-12-31-02.jpg", "date": "2026-12-31", "caption": ""}, {"src": "images/animals/pseudarmadillo-spinosus/2026-12-31-03.jpg", "date": "2026-12-31", "caption": ""}, {"src": "images/animals/pseudarmadillo-spinosus/2026-12-31-04.jpg", "date": "2026-12-31", "caption": ""}],
   },
 ];

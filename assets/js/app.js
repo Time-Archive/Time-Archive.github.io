@@ -17,6 +17,7 @@
   // 생물 아카이브 대분류
   const ACATS = [
     { key: "amphibian", ko: "양서류", en: "Amphibians" },
+    { key: "isopod", ko: "등각류", en: "Isopods" },
   ];
 
   // 아카이브 종류별 설정: 식물 아카이브(plants.html / plant.html)와 생물 아카이브(animals.html / animal.html)가 같은 화면 구성을 씁니다
@@ -30,7 +31,7 @@
   const KA = {
     items: ANIMALS, cats: ACATS, list: "animals.html", detail: "animal.html", noun: "생물",
     eyebrow: "Animal Archive", title: "생물 아카이브",
-    intro: "비바리움에서 함께 지내는 생물들. 종마다 쌓여가는 시간을 기록합니다.",
+    intro: "Amphibians, Isopods. 비바리움에서 함께 지내는 생물들. 종마다 쌓여가는 시간을 기록합니다.",
     byGenus: [],
     groupLabel: "Family", mapSrc: "Source: AmphibiaWeb / WGSRPD Level 3",
   };
@@ -314,7 +315,7 @@
       </div></div>
       <div class="wrap">
         <div class="tagpanel">
-          ${row(K.groupLabel, ["group"], false)}
+          ${row(K.groupLabel, ["group"], K === KA)}
           ${row("Genus", ["genus"], false)}
           ${row("Native", ["origin"], false)}
           ${row("Locality", ["locality"], false)}
@@ -494,6 +495,7 @@
               ${dl("산지", esc(p.locality))}
               ${dl("서식지 환경", esc(p.habitat))}
               ${dl("해발고도", esc(p.elevation))}
+              ${(p.facts || []).map((f) => dl(esc(f.k), esc(f.v))).join("")}
               ${dl("채집자 · 번호", esc(p.collector))}
               ${dl("입수처", esc(p.vendor))}
               ${dl("최근 기록", fmtDate(updated(p)))}
@@ -529,7 +531,7 @@
       <section class="section"><div class="wrap">
         <div class="section-head"><div><span class="eyebrow">${nativeMap ? "Native Range" : "Locality"}</span><h2>${nativeMap ? "서식지 분포" : "산지"}</h2></div></div>
         <div class="map-box"><div id="map"></div>
-          <div class="map-foot"><span class="key">${nativeMap ? "Native" : "산지"}</span><span id="map-status">${esc(mapText)}</span><span class="src">${nativeMap ? K.mapSrc : "산지가 속한 지역 (WGSRPD Level 3)"}</span></div>
+          <div class="map-foot"><span class="key">${nativeMap ? "Native" : "산지"}</span><span id="map-status">${esc(mapText)}</span><span class="src">${nativeMap ? esc(p.mapSrc || K.mapSrc) : "산지가 속한 지역 (WGSRPD Level 3)"}</span></div>
         </div>
       </div></section>` : ""}
       <section class="section"><div class="wrap">
